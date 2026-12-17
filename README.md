@@ -4,7 +4,7 @@ The website of the school magazine *The Girlss*: H&M and greenwashing. On openin
 
 **Live: https://thegirlss.vercel.app**
 
-By Axelle Hertig, Aminatou Diallo and Neus Gumbau (TIP school project).
+By Axelle, Aminatou and Neus (TIP school project).
 
 ## How it works
 
