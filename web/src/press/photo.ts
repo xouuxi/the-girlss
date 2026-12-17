@@ -14,7 +14,9 @@ function paint(x: CanvasRenderingContext2D, roots: (Element | null)[], top: numb
     x.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
     x.textBaseline = 'alphabetic';
     x.textAlign = 'left';
-    const m = x.measureText('Hg'), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
+    const m = x.measureText('Hg'),
+      a = m.fontBoundingBoxAscent,
+      d = m.fontBoundingBoxDescent;
     const applyCase = (t: string) => (s.textTransform === 'uppercase' ? t.toUpperCase() : t);
     const range = document.createRange();
     const base = (r: DOMRect) => r.top + (r.height - a - d) / 2 + a;
@@ -24,7 +26,10 @@ function paint(x: CanvasRenderingContext2D, roots: (Element | null)[], top: numb
       range.setEnd(node, word.index + word[0].length);
       const rects = range.getClientRects();
       if (!rects.length || outside(rects[0])) continue;
-      if (rects.length === 1) { put(word[0], rects[0]); continue; }
+      if (rects.length === 1) {
+        put(word[0], rects[0]);
+        continue;
+      }
       /* word split over two lines: letter by letter, with its hyphen */
       let last: DOMRect | null = null;
       for (let i = 0; i < word[0].length; i++) {
@@ -39,10 +44,14 @@ function paint(x: CanvasRenderingContext2D, roots: (Element | null)[], top: numb
     }
   };
   const walk = (n: Element) => {
-    const r = n.getBoundingClientRect(), s = getComputedStyle(n);
+    const r = n.getBoundingClientRect(),
+      s = getComputedStyle(n);
     if (s.display === 'none' || s.visibility === 'hidden' || (+s.opacity === 0 && r.top < screen)) return;
     if (!outside(r)) {
-      if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') { x.fillStyle = s.backgroundColor; x.fillRect(r.left, r.top, r.width, r.height); }
+      if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+        x.fillStyle = s.backgroundColor;
+        x.fillRect(r.left, r.top, r.width, r.height);
+      }
       for (const c of ['Top', 'Bottom', 'Left', 'Right'] as const) {
         const e = parseFloat(s[`border${c}Width`]);
         if (!e || s[`border${c}Style`] === 'none') continue;
@@ -53,13 +62,16 @@ function paint(x: CanvasRenderingContext2D, roots: (Element | null)[], top: numb
         else x.fillRect(r.right - e, r.top, e, r.height);
       }
       if (n instanceof HTMLImageElement && n.complete && n.naturalWidth) {
-        const k = Math.max(r.width / n.naturalWidth, r.height / n.naturalHeight), sw = r.width / k, sh = r.height / k;
+        const k = Math.max(r.width / n.naturalWidth, r.height / n.naturalHeight),
+          sw = r.width / k,
+          sh = r.height / k;
         x.drawImage(n, (n.naturalWidth - sw) / 2, (n.naturalHeight - sh) / 2, sw, sh, r.left, r.top, r.width, r.height);
       }
     }
     for (const child of n.childNodes) {
-      if (child instanceof Element) { if (!child.matches('script')) walk(child); }
-      else if (child.nodeType === 3) text(child, s);
+      if (child instanceof Element) {
+        if (!child.matches('script')) walk(child);
+      } else if (child.nodeType === 3) text(child, s);
     }
   };
   for (const n of roots) if (n) walk(n);
@@ -67,7 +79,8 @@ function paint(x: CanvasRenderingContext2D, roots: (Element | null)[], top: numb
 
 /** The opening screen: the page as it is, with the printer’s margins. */
 export function paintOpening(width: number, height: number, screen: number, dpr: number, margin: number) {
-  const edge = Math.round(width * margin), canvas = document.createElement('canvas');
+  const edge = Math.round(width * margin),
+    canvas = document.createElement('canvas');
   canvas.width = Math.round((width + edge * 2) * dpr);
   canvas.height = Math.round(height * dpr);
   const x = canvas.getContext('2d')!;
@@ -90,14 +103,21 @@ export function paintOpening(width: number, height: number, screen: number, dpr:
   }
   x.strokeStyle = INK;
   x.lineWidth = 1.2;
-  for (let y = 60; y < height; y += screen * 0.62) for (const cx of [edge * 0.5, width + edge * 1.5]) {
-    x.beginPath();
-    x.arc(cx, y, 9, 0, Math.PI * 2);
-    x.moveTo(cx - 16, y); x.lineTo(cx + 16, y); x.moveTo(cx, y - 16); x.lineTo(cx, y + 16);
-    x.stroke();
-  }
+  for (let y = 60; y < height; y += screen * 0.62)
+    for (const cx of [edge * 0.5, width + edge * 1.5]) {
+      x.beginPath();
+      x.arc(cx, y, 9, 0, Math.PI * 2);
+      x.moveTo(cx - 16, y);
+      x.lineTo(cx + 16, y);
+      x.moveTo(cx, y - 16);
+      x.lineTo(cx, y + 16);
+      x.stroke();
+    }
   x.setLineDash([10, 8]);
-  x.beginPath(); x.moveTo(0, height - 45); x.lineTo(width + edge * 2, height - 45); x.stroke();
+  x.beginPath();
+  x.moveTo(0, height - 45);
+  x.lineTo(width + edge * 2, height - 45);
+  x.stroke();
   x.setLineDash([]);
   x.fillStyle = INK;
   x.font = '400 13px "DM Mono"';
@@ -109,7 +129,8 @@ export function paintOpening(width: number, height: number, screen: number, dpr:
 
 /** The plate: the given screens one under the other, separated by a cut strip. */
 export function plate(sheets: Element[], l: number, h: number, dpr: number, margin: number, gap: number) {
-  const edge = Math.round(l * margin), canvas = document.createElement('canvas');
+  const edge = Math.round(l * margin),
+    canvas = document.createElement('canvas');
   const period = (h + gap) * sheets.length;
   canvas.width = Math.round((l + edge * 2) * dpr);
   canvas.height = Math.round(period * dpr);
@@ -118,7 +139,9 @@ export function plate(sheets: Element[], l: number, h: number, dpr: number, marg
   x.fillStyle = PAPER;
   x.fillRect(0, 0, l + edge * 2, period);
   sheets.forEach((sheetEl, i) => {
-    const y = i * (h + gap), r = sheetEl.getBoundingClientRect(), shown = Math.min(r.height, h);
+    const y = i * (h + gap),
+      r = sheetEl.getBoundingClientRect(),
+      shown = Math.min(r.height, h);
     x.save();
     x.translate(edge - r.left, y - r.top);
     x.beginPath();
@@ -127,8 +150,14 @@ export function plate(sheets: Element[], l: number, h: number, dpr: number, marg
     paint(x, [sheetEl], r.top, r.top + shown);
     x.restore();
     if (gap) {
-      x.strokeStyle = INK; x.lineWidth = 1.2; x.setLineDash([10, 8]);
-      x.beginPath(); x.moveTo(0, y + h + gap / 2); x.lineTo(l + edge * 2, y + h + gap / 2); x.stroke(); x.setLineDash([]);
+      x.strokeStyle = INK;
+      x.lineWidth = 1.2;
+      x.setLineDash([10, 8]);
+      x.beginPath();
+      x.moveTo(0, y + h + gap / 2);
+      x.lineTo(l + edge * 2, y + h + gap / 2);
+      x.stroke();
+      x.setLineDash([]);
     }
     for (let k = 0, q = y + 20; q < y + h - 30; q += 34, k++) {
       x.fillStyle = TINTS[k % 5];
@@ -142,5 +171,9 @@ export function plate(sheets: Element[], l: number, h: number, dpr: number, marg
 /** For the duration of a photo, everything revealed on scroll is shown. */
 export function forPhoto<T>(run: () => T) {
   document.documentElement.classList.add('photo');
-  try { return run(); } finally { document.documentElement.classList.remove('photo'); }
+  try {
+    return run();
+  } finally {
+    document.documentElement.classList.remove('photo');
+  }
 }

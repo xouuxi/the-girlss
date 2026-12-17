@@ -1,0 +1,134 @@
+/* The design system: pink paper, green ink, rules; Instrument Serif, Newsreader, DM Mono.
+   Everything else is written as Tailwind classes on the components. */
+@import 'tailwindcss';
+
+@custom-variant mobile (@media (width <= 900px));
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-rose: #f1d1d9;
+  --color-rose-bright: #e39db1;
+  --color-mint: #bce3a4;
+  --color-olive: #838f58;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Newsreader', Georgia, serif;
+  --font-mono: 'DM Mono', monospace;
+  --ease-glide: cubic-bezier(0.76, 0, 0.18, 1);
+}
+
+@layer base {
+  :root {
+    --paper: #f8efed;
+    --ink: #24301a;
+    --gutter: clamp(18px, 3vw, 48px);
+    --header: 58px;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 300 clamp(16px, 1.2vw, 19px)/1.65 var(--font-body);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-size: clamp(26px, 2.4vw, 38px);
+    line-height: 1.1;
+    margin-bottom: 0.6em;
+  }
+  em {
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+  b,
+  strong {
+    font-weight: 500;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: #f1d1d9;
+  }
+  :focus-visible {
+    outline: 2px solid #838f58;
+    outline-offset: 3px;
+  }
+  html.in-press body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: #10150b;
+  }
+}
+
+@utility eyebrow {
+  font: 400 11px/1.5 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* a single text scale */
+@utility prose {
+  font-family: var(--font-body);
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.55;
+  & > p + p,
+  & > h3 + p {
+    margin-top: 0.9em;
+  }
+  & > p + h3 {
+    margin-top: 1.2em;
+  }
+}
+@utility headline {
+  font: 400 clamp(52px, 8.6vw, 156px)/0.98 var(--font-serif);
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+  @variant mobile {
+    font-size: 12.5vw;
+  }
+}
+
+/* for the photo printed by the press: everything is in its final state */
+html.photo *,
+html.photo *::before {
+  transition: none !important;
+}
+html.photo [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  clip-path: none !important;
+}
+html.photo [data-word] {
+  color: inherit !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    clip-path: none !important;
+  }
+  [data-word] {
+    color: inherit !important;
+  }
+}

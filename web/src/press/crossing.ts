@@ -1,11 +1,18 @@
-/* The scroll-driven machine between two sheets. */
-import { clamp01 } from '../utils';
+import { HEADER_HEIGHT } from '@/config/layout';
+import { clamp01 } from '@/lib/math';
 import { createPress, type Press } from './engine';
 
-export interface Driver { press: Press; l: number; h: number; draw(k: number, pace: number, time: number): void }
+/* The scroll-driven machine between two sheets. */
+export interface Driver {
+  press: Press;
+  l: number;
+  h: number;
+  draw(k: number, pace: number, time: number): void;
+}
 
 export function measures(press: Press) {
-  const l = document.documentElement.clientWidth, h = document.documentElement.clientHeight - 58;
+  const l = document.documentElement.clientWidth,
+    h = document.documentElement.clientHeight - HEADER_HEIGHT;
   return { l, h, dpr: Math.min(devicePixelRatio, 1.75, press.max / (h * 2.4), press.max / (l * 1.14)) };
 }
 
@@ -17,12 +24,17 @@ export function follow(section: Element, startEl: Element, arrival: Element, pre
   let canvas: HTMLCanvasElement | null = null;
   let ready: Driver | null = null;
   let eased: number | null = null;
-  let frame = 0, last = 0;
+  let frame = 0,
+    last = 0;
 
-  const dispose = () => { ready?.press.release(); canvas?.remove(); ready = canvas = null; };
+  const dispose = () => {
+    ready?.press.release();
+    canvas?.remove();
+    ready = canvas = null;
+  };
   const prepareCanvas = () => {
     canvas = document.createElement('canvas');
-    canvas.className = 'crossing pointer-events-none fixed top-[58px] left-0 z-40 block';
+    canvas.className = 'crossing pointer-events-none fixed top-(--header) left-0 z-40 block';
     canvas.hidden = true;
     document.body.append(canvas);
     const press = createPress(canvas);
@@ -42,9 +54,13 @@ export function follow(section: Element, startEl: Element, arrival: Element, pre
       eased = null;
       return;
     }
-    if (!ready) { dispose(); prepareCanvas(); }
+    if (!ready) {
+      dispose();
+      prepareCanvas();
+    }
     if (!ready || !canvas) return;
-    const a = startEl.getBoundingClientRect().top - 58, b = arrival.getBoundingClientRect().top - 58;
+    const a = startEl.getBoundingClientRect().top - HEADER_HEIGHT,
+      b = arrival.getBoundingClientRect().top - HEADER_HEIGHT;
     const k = clamp01(-a / Math.max(1, b - a));
     if (eased === null || Math.abs(k - eased) > 0.6) eased = k;
     const before: number = eased;
@@ -55,9 +71,15 @@ export function follow(section: Element, startEl: Element, arrival: Element, pre
     canvas.hidden = !visible;
     if (eased !== k) wake();
   };
-  const wake = () => { if (!frame) frame = requestAnimationFrame(step); };
+  const wake = () => {
+    if (!frame) frame = requestAnimationFrame(step);
+  };
   const onResize = () => {
-    if (ready && (ready.l !== document.documentElement.clientWidth || Math.abs(ready.h - (document.documentElement.clientHeight - 58)) > 90)) dispose();
+    if (
+      ready &&
+      (ready.l !== document.documentElement.clientWidth || Math.abs(ready.h - (document.documentElement.clientHeight - HEADER_HEIGHT)) > 90)
+    )
+      dispose();
     wake();
   };
   addEventListener('scroll', wake, { passive: true });

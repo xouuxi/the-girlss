@@ -1,6 +1,8 @@
 # The Girlss
 
-The website of the school magazine *The Girlss*: H&M and greenwashing. On opening, a 3D printing press prints the page you are about to read.
+[![CI](https://github.com/xouuxi/the-girlss/actions/workflows/ci.yml/badge.svg)](https://github.com/xouuxi/the-girlss/actions/workflows/ci.yml)
+
+The website of the school magazine _The Girlss_: H&M and greenwashing. On opening, a 3D printing press prints the page you are about to read.
 
 **Live: https://thegirlss.vercel.app**
 
@@ -20,24 +22,25 @@ With the system setting "reduce motion", the opening and the passages are turned
 
 ### Technologies
 
-| Part | Technologies |
-| --- | --- |
-| Pages | React, TypeScript, Vite, Tailwind CSS v4 |
-| Components | Radix (dialog, slider, checkbox, toggle) |
-| Animations | Motion |
-| State and loading | Zustand, TanStack Query |
-| 3D press | Hand-written WebGL2, no library |
-| Hosting | Vercel (static files) |
+| Part              | Technologies                             |
+| ----------------- | ---------------------------------------- |
+| Pages             | React, TypeScript, Vite, Tailwind CSS v4 |
+| Components        | Radix (dialog, slider, checkbox, toggle) |
+| Animations        | Motion                                   |
+| State and loading | Zustand, TanStack Query                  |
+| 3D press          | Hand-written WebGL2, no library          |
+| Quality           | Oxlint, Prettier, Vitest, GitHub Actions |
+| Hosting           | Vercel (static files)                    |
 
 ### From the site to the paper
 
-The press does not print pre-made pictures. The script walks through the page on screen and redraws it into a `canvas`: flat colours, rules, photos, and the text word by word, exactly where the browser placed it. Simplified extract from `web/src/press/photo.ts`:
+The press does not print pre-made pictures. The script walks through the page on screen and redraws it into a `canvas`: flat colours, rules, photos, and the text word by word, exactly where the browser placed it. Simplified extract from [`web/src/press/photo.ts`](web/src/press/photo.ts):
 
 ```ts
 for (const word of raw.matchAll(/\S+/g)) {
   range.setStart(node, word.index);
   range.setEnd(node, word.index + word[0].length);
-  const [r] = range.getClientRects();   // the real position of the word on screen
+  const [r] = range.getClientRects(); // the real position of the word on screen
   x.fillText(word[0], r.left, baseline(r));
 }
 ```
@@ -46,7 +49,7 @@ This canvas becomes the texture of the paper web, so the site and the paper show
 
 ### The press
 
-No 3D model is imported: rollers, frame, gears and paper are all built by code (`web/src/press/engine.js`, kept in JavaScript with its types in `engine.d.ts`).
+No 3D model is imported: rollers, frame, gears and paper are all built by code, in [`web/src/press/engine/`](web/src/press/engine).
 
 - **Camera**: a few key positions joined by a curve. At the last one, one unit of paper equals one pixel of the page, which makes the handover invisible.
 - **Motion blur**: the texture is sampled several times along the web, according to its speed.
@@ -68,32 +71,46 @@ npm run dev
 
 The site is then on http://localhost:5182.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Local server with hot reload |
-| `npm run build` | Type-checks and builds into `dist/` |
-| `npm run preview` | Serves the built version |
+| Command           | Purpose                                            |
+| ----------------- | -------------------------------------------------- |
+| `npm run dev`     | Local server with hot reload                       |
+| `npm run build`   | Type-checks and builds into `dist/`                |
+| `npm run preview` | Serves the built version                           |
+| `npm run lint`    | Looks for errors and accessibility issues (Oxlint) |
+| `npm run format`  | Formats the code (Prettier)                        |
+| `npm run test`    | Runs the unit tests (Vitest)                       |
+| `npm run check`   | Everything the CI runs: format, lint, tests, build |
 
 ## Structure
 
 ```
 web/
   index.html
-  public/img/     the photos
+  public/img/        the photos
   src/
-    App.tsx       the order of the pages
-    pages/        the magazine content, chapter by chapter
-    ui/           the building blocks: sheet, titles, reveals, cursor
-    press/        the press: WebGL2 engine, page photo, opening, passages, ending, press view
-    store.ts      shared state (Zustand)
-    styles.css    design tokens (Tailwind)
+    main.tsx         entry point
+    app/             the order of the pages, loading
+    sections/        the magazine, one folder per chapter
+    components/      shared building blocks: layout, motion
+    content/         the texts and figures, apart from the markup
+    press/           opening, passages, ending, press view, page photo
+      engine/        the WebGL2 engine: shaders, camera, geometry, machines, renderer
+    hooks/  lib/     small shared logic
+    config/          layout and motion constants
+    store/           shared state (Zustand)
+    styles/          design tokens (Tailwind)
 ```
 
-The other folders and Python scripts at the root are earlier versions, which are no longer deployed.
+## Code conventions
+
+- **Content and presentation are separate**: a text or a figure changes in `content/`, without touching a component.
+- **One component per file**, imported through the `@/` alias (`web/src`).
+- **Strict TypeScript** everywhere, including the 3D engine.
+- **Pure logic is tested**: camera maths, geometry, and the links between the content and the pages (`*.test.ts`, next to the code).
 
 ## Deployment
 
-Every push to `main` is deployed to production by Vercel. Other branches get a preview address.
+Every push to `main` is checked by GitHub Actions and deployed to production by Vercel. Other branches get a preview address.
 
 ## Rights
 
