@@ -1,0 +1,49 @@
+/* La charte : papier rosé, encre verte, filets ; Instrument Serif, Newsreader, DM Mono.
+   Le reste est écrit en classes Tailwind sur les composants. */
+@import "tailwindcss";
+
+@custom-variant mobile (@media (width <= 900px));
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-encre: var(--encre);
+  --color-rose: #f1d1d9;
+  --color-rose-vif: #e39db1;
+  --color-menthe: #bce3a4;
+  --color-olive: #838f58;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-texte: "Newsreader", Georgia, serif;
+  --font-mono: "DM Mono", monospace;
+  --font-gras: "League Spartan", sans-serif;
+  --ease-doux: cubic-bezier(.76, 0, .18, 1);
+}
+
+@layer base {
+  :root { --fond: #f8efed; --encre: #24301a; --bord: clamp(18px, 3vw, 48px); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--fond); color: var(--encre); font: 300 clamp(16px, 1.2vw, 19px)/1.65 var(--font-texte); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -.02em; }
+  h3 { font-size: clamp(26px, 2.4vw, 38px); line-height: 1.1; margin-bottom: .6em; }
+  em { font-family: var(--font-serif); font-style: italic; }
+  b, strong { font-weight: 500; }
+  button { cursor: pointer; }
+  ::selection { background: #f1d1d9; }
+  :focus-visible { outline: 2px solid #838f58; outline-offset: 3px; }
+  html.sous-presse body::after { content: ""; position: fixed; inset: 0; z-index: 99; background: #10150b; }
+}
+
+@utility etiquette { font: 400 11px/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+/* une seule échelle de texte */
+@utility prose { font-family: var(--font-texte); font-size: clamp(17px, 1.3vw, 21px); line-height: 1.55; & > p + p, & > h3 + p { margin-top: .9em; } & > p + h3 { margin-top: 1.2em; } }
+@utility manchette { font: 400 clamp(52px, 8.6vw, 156px)/.98 var(--font-serif); letter-spacing: -.035em; text-align: center; text-wrap: balance; @variant mobile { font-size: 12.5vw; } }
+
+/* pour la photo imprimée par la presse : tout est à son état final */
+html.photo *, html.photo *::before { transition: none !important; }
+html.photo [data-etat] { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; }
+html.photo [data-mot] { color: inherit !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-etat] { opacity: 1 !important; transform: none !important; translate: none !important; clip-path: none !important; }
+  [data-mot] { color: inherit !important; }
+}

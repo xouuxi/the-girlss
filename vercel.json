@@ -1,4 +1,6 @@
 {
-  "trailingSlash": true,
-  "redirects": [{ "source": "/", "destination": "/presse/", "permanent": false }]
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [{ "source": "/presse", "destination": "/", "permanent": false }]
 }
