@@ -2,7 +2,7 @@
 
 Le site du magazine scolaire *The Girlss* : H&M et le greenwashing. À l'ouverture, une presse en 3D imprime la page que l'on va lire.
 
-**En ligne : https://thegirls-delta.vercel.app**
+**En ligne : https://thegirlss.vercel.app**
 
 Par Axelle Hertig, Aminatou Diallo et Neus Gumbau (projet scolaire TIP). Le site est en anglais, comme le magazine.
 
