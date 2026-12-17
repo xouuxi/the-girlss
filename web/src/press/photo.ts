@@ -1,47 +1,47 @@
-/* « Photographier » la page : on redessine dans un canvas ce que le navigateur affiche. */
-export const ENCRE = '#24301a';
-export const TEINTES = ['#e39db1', '#f1d1d9', '#bce3a4', '#838f58', ENCRE];
-const PAPIER = '#f8efed';
+/* "Photograph" the page: redraw in a canvas what the browser is showing. */
+export const INK = '#24301a';
+export const TINTS = ['#e39db1', '#f1d1d9', '#bce3a4', '#838f58', INK];
+const PAPER = '#f8efed';
 
-/** Redessine dans x ce qui est affiché entre les hauteurs « haut » et « bas » de la fenêtre. */
-function tirer(x: CanvasRenderingContext2D, racines: (Element | null)[], haut: number, bas: number, ecran = bas) {
-  const dehors = (r: DOMRect) => r.width <= 0 || r.height <= 0 || r.bottom < haut || r.top > bas;
-  const texte = (noeud: Node, s: CSSStyleDeclaration) => {
-    const brut = noeud.textContent ?? '';
-    if (!brut.trim()) return;
+/** Redraws into x what is shown between the "top" and "bottom" heights of the window. */
+function paint(x: CanvasRenderingContext2D, roots: (Element | null)[], top: number, bottom: number, screen = bottom) {
+  const outside = (r: DOMRect) => r.width <= 0 || r.height <= 0 || r.bottom < top || r.top > bottom;
+  const text = (node: Node, s: CSSStyleDeclaration) => {
+    const raw = node.textContent ?? '';
+    if (!raw.trim()) return;
     x.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
     x.fillStyle = s.color;
     x.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
     x.textBaseline = 'alphabetic';
     x.textAlign = 'left';
     const m = x.measureText('Hg'), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
-    const casse = (t: string) => (s.textTransform === 'uppercase' ? t.toUpperCase() : t);
+    const applyCase = (t: string) => (s.textTransform === 'uppercase' ? t.toUpperCase() : t);
     const range = document.createRange();
     const base = (r: DOMRect) => r.top + (r.height - a - d) / 2 + a;
-    const poser = (t: string, r: DOMRect) => x.fillText(casse(t), r.left, base(r));
-    for (const mot of brut.matchAll(/\S+/g)) {
-      range.setStart(noeud, mot.index);
-      range.setEnd(noeud, mot.index + mot[0].length);
+    const put = (t: string, r: DOMRect) => x.fillText(applyCase(t), r.left, base(r));
+    for (const word of raw.matchAll(/\S+/g)) {
+      range.setStart(node, word.index);
+      range.setEnd(node, word.index + word[0].length);
       const rects = range.getClientRects();
-      if (!rects.length || dehors(rects[0])) continue;
-      if (rects.length === 1) { poser(mot[0], rects[0]); continue; }
-      /* mot coupé sur deux lignes : lettre par lettre, avec son trait d'union */
-      let dernier: DOMRect | null = null;
-      for (let i = 0; i < mot[0].length; i++) {
-        range.setStart(noeud, mot.index + i);
-        range.setEnd(noeud, mot.index + i + 1);
+      if (!rects.length || outside(rects[0])) continue;
+      if (rects.length === 1) { put(word[0], rects[0]); continue; }
+      /* word split over two lines: letter by letter, with its hyphen */
+      let last: DOMRect | null = null;
+      for (let i = 0; i < word[0].length; i++) {
+        range.setStart(node, word.index + i);
+        range.setEnd(node, word.index + i + 1);
         const r: DOMRect | undefined = range.getClientRects()[0];
         if (!r) continue;
-        if (dernier && r.top > dernier.top + 2 && mot[0][i - 1] !== '-') x.fillText('-', dernier.right, base(dernier));
-        poser(mot[0][i], r);
-        dernier = r;
+        if (last && r.top > last.top + 2 && word[0][i - 1] !== '-') x.fillText('-', last.right, base(last));
+        put(word[0][i], r);
+        last = r;
       }
     }
   };
-  const marcher = (n: Element) => {
+  const walk = (n: Element) => {
     const r = n.getBoundingClientRect(), s = getComputedStyle(n);
-    if (s.display === 'none' || s.visibility === 'hidden' || (+s.opacity === 0 && r.top < ecran)) return;
-    if (!dehors(r)) {
+    if (s.display === 'none' || s.visibility === 'hidden' || (+s.opacity === 0 && r.top < screen)) return;
+    if (!outside(r)) {
       if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') { x.fillStyle = s.backgroundColor; x.fillRect(r.left, r.top, r.width, r.height); }
       for (const c of ['Top', 'Bottom', 'Left', 'Right'] as const) {
         const e = parseFloat(s[`border${c}Width`]);
@@ -57,90 +57,90 @@ function tirer(x: CanvasRenderingContext2D, racines: (Element | null)[], haut: n
         x.drawImage(n, (n.naturalWidth - sw) / 2, (n.naturalHeight - sh) / 2, sw, sh, r.left, r.top, r.width, r.height);
       }
     }
-    for (const enfant of n.childNodes) {
-      if (enfant instanceof Element) { if (!enfant.matches('script')) marcher(enfant); }
-      else if (enfant.nodeType === 3) texte(enfant, s);
+    for (const child of n.childNodes) {
+      if (child instanceof Element) { if (!child.matches('script')) walk(child); }
+      else if (child.nodeType === 3) text(child, s);
     }
   };
-  for (const n of racines) if (n) marcher(n);
+  for (const n of roots) if (n) walk(n);
 }
 
-/** L'écran d'ouverture : la page telle qu'elle est, avec les marges de l'imprimeur. */
-export function peindre(largeur: number, hauteur: number, ecran: number, dpr: number, marge: number) {
-  const bord = Math.round(largeur * marge), toile = document.createElement('canvas');
-  toile.width = Math.round((largeur + bord * 2) * dpr);
-  toile.height = Math.round(hauteur * dpr);
-  const x = toile.getContext('2d')!;
+/** The opening screen: the page as it is, with the printer’s margins. */
+export function paintOpening(width: number, height: number, screen: number, dpr: number, margin: number) {
+  const edge = Math.round(width * margin), canvas = document.createElement('canvas');
+  canvas.width = Math.round((width + edge * 2) * dpr);
+  canvas.height = Math.round(height * dpr);
+  const x = canvas.getContext('2d')!;
   x.scale(dpr, dpr);
-  x.fillStyle = PAPIER;
-  x.fillRect(0, 0, largeur + bord * 2, hauteur);
+  x.fillStyle = PAPER;
+  x.fillRect(0, 0, width + edge * 2, height);
   x.save();
-  x.translate(bord, 0);
+  x.translate(edge, 0);
   x.beginPath();
-  x.rect(0, 0, largeur, hauteur - 90);
+  x.rect(0, 0, width, height - 90);
   x.clip();
-  tirer(x, [document.querySelector('main'), document.querySelector('header.bar')], 0, hauteur, ecran);
+  paint(x, [document.querySelector('main'), document.querySelector('header.bar')], 0, height, screen);
   x.restore();
 
-  /* repères et bande de couleurs (hors écran une fois de face) */
-  for (let y = 24, i = 0; y < hauteur - 100; y += 34, i++) {
-    x.fillStyle = TEINTES[i % 5];
-    x.fillRect(bord * 0.28, y, bord * 0.42, 26);
-    x.fillRect(largeur + bord * 1.3, y, bord * 0.42, 26);
+  /* registration marks and colour bar (off screen once head-on) */
+  for (let y = 24, i = 0; y < height - 100; y += 34, i++) {
+    x.fillStyle = TINTS[i % 5];
+    x.fillRect(edge * 0.28, y, edge * 0.42, 26);
+    x.fillRect(width + edge * 1.3, y, edge * 0.42, 26);
   }
-  x.strokeStyle = ENCRE;
+  x.strokeStyle = INK;
   x.lineWidth = 1.2;
-  for (let y = 60; y < hauteur; y += ecran * 0.62) for (const cx of [bord * 0.5, largeur + bord * 1.5]) {
+  for (let y = 60; y < height; y += screen * 0.62) for (const cx of [edge * 0.5, width + edge * 1.5]) {
     x.beginPath();
     x.arc(cx, y, 9, 0, Math.PI * 2);
     x.moveTo(cx - 16, y); x.lineTo(cx + 16, y); x.moveTo(cx, y - 16); x.lineTo(cx, y + 16);
     x.stroke();
   }
   x.setLineDash([10, 8]);
-  x.beginPath(); x.moveTo(0, hauteur - 45); x.lineTo(largeur + bord * 2, hauteur - 45); x.stroke();
+  x.beginPath(); x.moveTo(0, height - 45); x.lineTo(width + edge * 2, height - 45); x.stroke();
   x.setLineDash([]);
-  x.fillStyle = ENCRE;
+  x.fillStyle = INK;
   x.font = '400 13px "DM Mono"';
   x.letterSpacing = '2px';
   x.textAlign = 'center';
-  x.fillText('✂  THE GIRLSS · CUT HERE  ✂', bord + largeur / 2, hauteur - 56);
-  return toile;
+  x.fillText('✂  THE GIRLSS · CUT HERE  ✂', edge + width / 2, height - 56);
+  return canvas;
 }
 
-/** La plaque : les écrans donnés l'un sous l'autre, séparés par une bande de coupe. */
-export function plaque(planches: Element[], l: number, h: number, dpr: number, marge: number, vide: number) {
-  const bord = Math.round(l * marge), toile = document.createElement('canvas');
-  const periode = (h + vide) * planches.length;
-  toile.width = Math.round((l + bord * 2) * dpr);
-  toile.height = Math.round(periode * dpr);
-  const x = toile.getContext('2d')!;
+/** The plate: the given screens one under the other, separated by a cut strip. */
+export function plate(sheets: Element[], l: number, h: number, dpr: number, margin: number, gap: number) {
+  const edge = Math.round(l * margin), canvas = document.createElement('canvas');
+  const period = (h + gap) * sheets.length;
+  canvas.width = Math.round((l + edge * 2) * dpr);
+  canvas.height = Math.round(period * dpr);
+  const x = canvas.getContext('2d')!;
   x.scale(dpr, dpr);
-  x.fillStyle = PAPIER;
-  x.fillRect(0, 0, l + bord * 2, periode);
-  planches.forEach((pl, i) => {
-    const y = i * (h + vide), r = pl.getBoundingClientRect(), haut = Math.min(r.height, h);
+  x.fillStyle = PAPER;
+  x.fillRect(0, 0, l + edge * 2, period);
+  sheets.forEach((sheetEl, i) => {
+    const y = i * (h + gap), r = sheetEl.getBoundingClientRect(), shown = Math.min(r.height, h);
     x.save();
-    x.translate(bord - r.left, y - r.top);
+    x.translate(edge - r.left, y - r.top);
     x.beginPath();
-    x.rect(r.left, r.top, r.width, haut);
+    x.rect(r.left, r.top, r.width, shown);
     x.clip();
-    tirer(x, [pl], r.top, r.top + haut);
+    paint(x, [sheetEl], r.top, r.top + shown);
     x.restore();
-    if (vide) {
-      x.strokeStyle = ENCRE; x.lineWidth = 1.2; x.setLineDash([10, 8]);
-      x.beginPath(); x.moveTo(0, y + h + vide / 2); x.lineTo(l + bord * 2, y + h + vide / 2); x.stroke(); x.setLineDash([]);
+    if (gap) {
+      x.strokeStyle = INK; x.lineWidth = 1.2; x.setLineDash([10, 8]);
+      x.beginPath(); x.moveTo(0, y + h + gap / 2); x.lineTo(l + edge * 2, y + h + gap / 2); x.stroke(); x.setLineDash([]);
     }
     for (let k = 0, q = y + 20; q < y + h - 30; q += 34, k++) {
-      x.fillStyle = TEINTES[k % 5];
-      x.fillRect(bord * 0.28, q, bord * 0.42, 26);
-      x.fillRect(l + bord * 1.3, q, bord * 0.42, 26);
+      x.fillStyle = TINTS[k % 5];
+      x.fillRect(edge * 0.28, q, edge * 0.42, 26);
+      x.fillRect(l + edge * 1.3, q, edge * 0.42, 26);
     }
   });
-  return { toile, periode };
+  return { canvas, period };
 }
 
-/** Le temps d'une photo, tout ce qui apparaît au défilement est montré. */
-export function enPhoto<T>(faire: () => T) {
+/** For the duration of a photo, everything revealed on scroll is shown. */
+export function forPhoto<T>(run: () => T) {
   document.documentElement.classList.add('photo');
-  try { return faire(); } finally { document.documentElement.classList.remove('photo'); }
+  try { return run(); } finally { document.documentElement.classList.remove('photo'); }
 }

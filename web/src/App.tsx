@@ -1,22 +1,22 @@
 import { useQuery } from '@tanstack/react-query';
 import { MotionConfig } from 'motion/react';
-import { calme } from './outils';
-import { Point } from './ui/Souris';
-import { Barre, Couverture, Edito, Sommaire, Une } from './pages/Ouverture';
+import { calm } from './utils';
+import { Dot } from './ui/Cursor';
+import { NavBar, Cover, Editorial, Contents, FrontPage } from './pages/Front';
 import { Greenwashing } from './pages/Greenwashing';
 import { HM } from './pages/HM';
-import { Donnees } from './pages/Donnees';
-import { Fin } from './pages/Fin';
-import { useOuverture } from './press/Depart';
-import { BoutDePresse, Passage } from './press/Passage';
-import { Arrivee, Sortie } from './press/Planche';
-import { VuePresse } from './press/VuePresse';
+import { DataChapter } from './pages/Data';
+import { Finale } from './pages/Finale';
+import { useOpening } from './press/Opening';
+import { EndOfPress, Passage } from './press/Passage';
+import { Arrival, Exit } from './press/Sheet';
+import { PressView } from './press/PressView';
 
-const POLICES = ['400 100px "Instrument Serif"', 'italic 400 100px "Instrument Serif"', '400 18px "Newsreader"', 'italic 400 18px "Newsreader"', '400 12px "DM Mono"'];
+const FONTS = ['400 100px "Instrument Serif"', 'italic 400 100px "Instrument Serif"', '400 18px "Newsreader"', 'italic 400 18px "Newsreader"', '400 12px "DM Mono"'];
 
-/** La presse photographie la page : les polices et les premières images doivent être là. */
-async function chargerPage() {
-  await Promise.all(POLICES.map(f => document.fonts.load(f)));
+/** The press photographs the page: the fonts and the first images must be there. */
+async function loadPage() {
+  await Promise.all(FONTS.map(f => document.fonts.load(f)));
   await document.fonts.ready;
   await Promise.all([...document.querySelectorAll('img')].slice(0, 3).map(i => i.decode().catch(() => {})));
   await new Promise(r => setTimeout(r, 60));
@@ -24,35 +24,35 @@ async function chargerPage() {
 }
 
 export function App() {
-  const { data, isError } = useQuery({ queryKey: ['page-prete'], queryFn: chargerPage, staleTime: Infinity, retry: false });
-  useOuverture(!!data || isError);
-  const passages = !calme;
+  const { data, isError } = useQuery({ queryKey: ['page-ready'], queryFn: loadPage, staleTime: Infinity, retry: false });
+  useOpening(!!data || isError);
+  const passages = !calm;
   return (
     <MotionConfig reducedMotion="user">
-      <Barre />
+      <NavBar />
       <main id="top">
-        <Une />
-        <Couverture />
-        <Edito />
-        <Sommaire />
+        <FrontPage />
+        <Cover />
+        <Editorial />
+        <Contents />
         <Greenwashing />
         {passages && (
-          <Passage cote={-1}
-            sortie={{ page: 3, rubrique: 'To be continued', contenu: <Sortie suite={4} citation="Now let’s put one very famous label to the test." /> }}
-            arrivee={{ page: 4, rubrique: 'H&M', contenu: <Arrivee titre="Who is H&M?" image="runway" chapo="A Swedish company born in 1947, now one of the giants of fashion. When a giant makes a promise, millions of shoppers hear it." /> }} />
+          <Passage side={-1}
+            exit={{ page: 3, kicker: 'To be continued', content: <Exit next={4} quote="Now let’s put one very famous label to the test." /> }}
+            arrival={{ page: 4, kicker: 'H&M', content: <Arrival title="Who is H&M?" image="runway" standfirst="A Swedish company born in 1947, now one of the giants of fashion. When a giant makes a promise, millions of shoppers hear it." /> }} />
         )}
-        <HM ouverte={passages} />
+        <HM opened={passages} />
         {passages && (
-          <Passage cote={1}
-            sortie={{ page: 4, rubrique: 'To be continued', contenu: <Sortie suite={5} citation="Words can be vague. Surely numbers don’t lie?" /> }}
-            arrivee={{ page: 5, rubrique: 'Data & court', contenu: <Arrivee titre="When data tells another story." image="studio" chapo="The Higg Index, built by the Sustainable Apparel Coalition, estimates the impact of clothing: water, greenhouse gases. H&M used this kind of data to inform shoppers. In 2022, it became a scandal." /> }} />
+          <Passage side={1}
+            exit={{ page: 4, kicker: 'To be continued', content: <Exit next={5} quote="Words can be vague. Surely numbers don’t lie?" /> }}
+            arrival={{ page: 5, kicker: 'Data & court', content: <Arrival title="When data tells another story." image="studio" standfirst="The Higg Index, built by the Sustainable Apparel Coalition, estimates the impact of clothing: water, greenhouse gases. H&M used this kind of data to inform shoppers. In 2022, it became a scandal." /> }} />
         )}
-        <Donnees ouverte={passages} />
-        <Fin />
+        <DataChapter opened={passages} />
+        <Finale />
       </main>
-      {passages && <BoutDePresse />}
-      <VuePresse />
-      <Point />
+      {passages && <EndOfPress />}
+      <PressView />
+      <Dot />
     </MotionConfig>
   );
 }

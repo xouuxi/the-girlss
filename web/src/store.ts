@@ -1,22 +1,22 @@
 import { create } from 'zustand';
 
-interface Etat {
-  /** la presse d'ouverture imprime encore */
-  imprime: boolean;
-  /** la vue presse (reprendre la machine à la main) */
-  vue: boolean;
-  /** les cases cochées de « shop smarter » */
-  coches: boolean[];
-  setImprime: (v: boolean) => void;
-  setVue: (v: boolean) => void;
-  cocher: (i: number, v: boolean) => void;
+interface State {
+  /** the opening press is still printing */
+  printing: boolean;
+  /** the press view (taking over the machine by hand) */
+  view: boolean;
+  /** the ticked boxes of "shop smarter" */
+  checked: boolean[];
+  setPrinting: (v: boolean) => void;
+  setView: (v: boolean) => void;
+  check: (i: number, v: boolean) => void;
 }
 
-export const useGirlss = create<Etat>(set => ({
-  imprime: false,
-  vue: false,
-  coches: Array(6).fill(false),
-  setImprime: imprime => set({ imprime }),
-  setVue: vue => set({ vue }),
-  cocher: (i, v) => set(e => ({ coches: e.coches.map((c, k) => (k === i ? v : c)) })),
+export const useGirlss = create<State>(set => ({
+  printing: false,
+  view: false,
+  checked: Array(6).fill(false),
+  setPrinting: printing => set({ printing }),
+  setView: view => set({ view }),
+  check: (i, v) => set(e => ({ checked: e.checked.map((c, k) => (k === i ? v : c)) })),
 }));

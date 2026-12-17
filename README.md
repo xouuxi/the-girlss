@@ -1,104 +1,100 @@
 # The Girlss
 
-Le site du magazine scolaire *The Girlss* : H&M et le greenwashing. À l'ouverture, une presse en 3D imprime la page que l'on va lire.
+The website of the school magazine *The Girlss*: H&M and greenwashing. On opening, a 3D printing press prints the page you are about to read.
 
-**En ligne : https://thegirlss.vercel.app**
+**Live: https://thegirlss.vercel.app**
 
-Par Axelle Hertig, Aminatou Diallo et Neus Gumbau (projet scolaire TIP). Le site est en anglais, comme le magazine.
+By Axelle Hertig, Aminatou Diallo and Neus Gumbau (TIP school project).
 
-## Fonctionnement
+## How it works
 
-- **L'ouverture** : la presse tourne, ralentit, puis la caméra se pose face à la page. Le site prend le relais sans décalage (« Skip » pour passer).
-- **La lecture** : un défilement vertical qui reprend les pages du magazine, avec ses photos, ses grands titres et un sommaire en liste avec aperçu au survol.
-- **Au milieu** : deux passages où la caméra recule depuis la page lue, suit la bande de papier dans la machine et se repose sur le chapitre suivant.
-- **À la fin** : la dernière page est coupée, pliée et empilée au bout de la presse.
-- **Press view** : on reprend la machine à la main, en glissant ou en défilant.
+- **The opening**: the press runs, slows down, then the camera settles facing the page. The site takes over without a jump ("Skip" to pass).
+- **The reading**: the site reads like an investigation in eight questions, with large titles and a table of contents that previews each picture on hover.
+- **In the middle**: twice, the camera pulls back from the page, follows the paper web through the machine and settles on the next chapter.
+- **At the end**: the last page is cut, folded and stacked at the delivery end of the press.
+- **Press view**: take over the machine by hand, by dragging or scrolling.
 
-Avec l'option système « réduire les animations », l'ouverture et les passages sont désactivés.
+With the system setting "reduce motion", the opening and the passages are turned off.
 
-## Sous le capot
+## Under the hood
 
 ### Technologies
 
-| Partie | Technologies |
+| Part | Technologies |
 | --- | --- |
 | Pages | React, TypeScript, Vite, Tailwind CSS v4 |
-| Composants | Radix (fenêtre, curseur, cases, bascule) |
+| Components | Radix (dialog, slider, checkbox, toggle) |
 | Animations | Motion |
-| État et chargement | Zustand, TanStack Query |
-| Presse en 3D | WebGL2 écrit à la main, sans bibliothèque |
-| Hébergement | Vercel (fichiers statiques) |
+| State and loading | Zustand, TanStack Query |
+| 3D press | Hand-written WebGL2, no library |
+| Hosting | Vercel (static files) |
 
-### Du site au papier
+### From the site to the paper
 
-La presse n'imprime pas des images préparées à l'avance. Le script parcourt la page affichée et la redessine dans un `canvas` : aplats, filets, photos, et le texte mot par mot, à l'endroit exact où le navigateur l'a posé. Extrait simplifié de `web/src/press/photo.ts` :
+The press does not print pre-made pictures. The script walks through the page on screen and redraws it into a `canvas`: flat colours, rules, photos, and the text word by word, exactly where the browser placed it. Simplified extract from `web/src/press/photo.ts`:
 
 ```ts
-for (const mot of texte.matchAll(/\S+/g)) {
-  range.setStart(noeud, mot.index);
-  range.setEnd(noeud, mot.index + mot[0].length);
-  const [r] = range.getClientRects();   // la position réelle du mot à l'écran
-  x.fillText(mot[0], r.left, base(r));
+for (const word of raw.matchAll(/\S+/g)) {
+  range.setStart(node, word.index);
+  range.setEnd(node, word.index + word[0].length);
+  const [r] = range.getClientRects();   // the real position of the word on screen
+  x.fillText(word[0], r.left, baseline(r));
 }
 ```
 
-Ce canvas devient la texture de la bande de papier. Le site et le papier montrent donc la même chose.
+This canvas becomes the texture of the paper web, so the site and the paper show the same thing.
 
-### La presse
+### The press
 
-Aucun modèle 3D n'est importé : rouleaux, bâti, engrenages et papier sont construits par du code (`web/src/press/moteur.js`, gardé en JavaScript avec ses types dans `moteur.d.ts`).
+No 3D model is imported: rollers, frame, gears and paper are all built by code (`web/src/press/engine.js`, kept in JavaScript with its types in `engine.d.ts`).
 
-- **Caméra** : quelques positions clés, reliées par une courbe. À la dernière, une unité de papier vaut un pixel de la page, ce qui rend le raccord invisible.
-- **Flou de mouvement** : la texture est lue plusieurs fois le long de la bande, selon sa vitesse.
-- **Profondeur de champ** : une seconde passe floute ce qui est loin du plan de mise au point.
-- **Retour au plat** : les lumières et le flou s'effacent quand la caméra arrive face à la page.
+- **Camera**: a few key positions joined by a curve. At the last one, one unit of paper equals one pixel of the page, which makes the handover invisible.
+- **Motion blur**: the texture is sampled several times along the web, according to its speed.
+- **Depth of field**: a second pass blurs what is far from the focal plane.
+- **Back to flat**: lights and blur fade out as the camera arrives facing the page.
 
-### La charte
+### Design system
 
-La même sur le site et sur le papier : **Instrument Serif** pour les titres, **Newsreader** pour lire, **DM Mono** pour les rubriques ; rose, menthe, olive et encre verte, les couleurs du magazine.
+The same on the site and on paper: **Instrument Serif** for titles, **Newsreader** for reading, **DM Mono** for labels; pink, mint, olive and green ink, the colours of the magazine.
 
 ## Installation
 
-Node.js 22 est requis.
+Node.js 22 is required.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Le site est alors sur http://localhost:5182.
+The site is then on http://localhost:5182.
 
-| Commande | Rôle |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Serveur local avec rechargement à chaud |
-| `npm run build` | Vérifie les types et construit dans `dist/` |
-| `npm run preview` | Sert la version construite |
+| `npm run dev` | Local server with hot reload |
+| `npm run build` | Type-checks and builds into `dist/` |
+| `npm run preview` | Serves the built version |
 
 ## Structure
 
 ```
 web/
   index.html
-  public/img/     les photos
+  public/img/     the photos
   src/
-    App.tsx       l'ordre des pages
-    pages/        le contenu du magazine, chapitre par chapitre
-    ui/           les briques : feuille, titres, apparitions
-    press/        la presse : moteur WebGL2, photo de la page, ouverture, passages, fin, Press view
-    store.ts      l'état partagé (Zustand)
-    styles.css    la charte (Tailwind)
+    App.tsx       the order of the pages
+    pages/        the magazine content, chapter by chapter
+    ui/           the building blocks: sheet, titles, reveals, cursor
+    press/        the press: WebGL2 engine, page photo, opening, passages, ending, press view
+    store.ts      shared state (Zustand)
+    styles.css    design tokens (Tailwind)
 ```
 
-Les autres dossiers et scripts Python à la racine sont les versions précédentes, qui ne sont plus mises en ligne.
+The other folders and Python scripts at the root are earlier versions, which are no longer deployed.
 
-## Déploiement
+## Deployment
 
-```bash
-vercel deploy --prod
-```
+Every push to `main` is deployed to production by Vercel. Other branches get a preview address.
 
-Le site ne se met pas à jour à chaque push : il faut lancer cette commande.
+## Rights
 
-## Droits
-
-Projet scolaire, sans usage commercial. Les photos de mode et de campagnes appartiennent à leurs auteurs ; elles illustrent le magazine et ne sont pas réutilisables. Les sources des textes sont citées dans les pages.
+School project, not for commercial use. The fashion and campaign photos belong to their authors; they illustrate the magazine and may not be reused. Sources are cited in the pages.

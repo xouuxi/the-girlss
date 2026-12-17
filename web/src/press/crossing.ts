@@ -1,0 +1,72 @@
+/* The scroll-driven machine between two sheets. */
+import { clamp01 } from '../utils';
+import { createPress, type Press } from './engine';
+
+export interface Driver { press: Press; l: number; h: number; draw(k: number, pace: number, time: number): void }
+
+export function measures(press: Press) {
+  const l = document.documentElement.clientWidth, h = document.documentElement.clientHeight - 58;
+  return { l, h, dpr: Math.min(devicePixelRatio, 1.75, press.max / (h * 2.4), press.max / (l * 1.14)) };
+}
+
+/**
+ * Lays down a fixed canvas and moves it forward between "startEl" and "arrival".
+ * The machine is only built when we get close. Returns the cleanup function.
+ */
+export function follow(section: Element, startEl: Element, arrival: Element, prepare: (press: Press) => Driver, keepEnd = false) {
+  let canvas: HTMLCanvasElement | null = null;
+  let ready: Driver | null = null;
+  let eased: number | null = null;
+  let frame = 0, last = 0;
+
+  const dispose = () => { ready?.press.release(); canvas?.remove(); ready = canvas = null; };
+  const prepareCanvas = () => {
+    canvas = document.createElement('canvas');
+    canvas.className = 'crossing pointer-events-none fixed top-[58px] left-0 z-40 block';
+    canvas.hidden = true;
+    document.body.append(canvas);
+    const press = createPress(canvas);
+    if (!press) return;
+    ready = prepare(press);
+    canvas.style.width = ready.l + 'px';
+    canvas.style.height = ready.h + 'px';
+  };
+
+  const step = (t: number) => {
+    frame = 0;
+    const dt = Math.min(0.05, (t - last) / 1000 || 0.016);
+    last = t;
+    const r = section.getBoundingClientRect();
+    if (r.top > innerHeight * 2.5 || (r.bottom < -innerHeight && !keepEnd)) {
+      if (canvas) canvas.hidden = true;
+      eased = null;
+      return;
+    }
+    if (!ready) { dispose(); prepareCanvas(); }
+    if (!ready || !canvas) return;
+    const a = startEl.getBoundingClientRect().top - 58, b = arrival.getBoundingClientRect().top - 58;
+    const k = clamp01(-a / Math.max(1, b - a));
+    if (eased === null || Math.abs(k - eased) > 0.6) eased = k;
+    const before: number = eased;
+    eased += (k - eased) * Math.min(1, dt * 9);
+    if (Math.abs(k - eased) < 0.0006) eased = k;
+    const visible = eased > 0.001 && (keepEnd || eased < 0.999);
+    if (visible) ready.draw(eased, Math.abs(eased - before) / dt, t / 1000);
+    canvas.hidden = !visible;
+    if (eased !== k) wake();
+  };
+  const wake = () => { if (!frame) frame = requestAnimationFrame(step); };
+  const onResize = () => {
+    if (ready && (ready.l !== document.documentElement.clientWidth || Math.abs(ready.h - (document.documentElement.clientHeight - 58)) > 90)) dispose();
+    wake();
+  };
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', onResize);
+  wake();
+  return () => {
+    removeEventListener('scroll', wake);
+    removeEventListener('resize', onResize);
+    cancelAnimationFrame(frame);
+    dispose();
+  };
+}
