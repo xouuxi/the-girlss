@@ -1,0 +1,44 @@
+/* les animations au défilement */
+
+/* bandeaux qui filent */
+.an-band { overflow: hidden; background: var(--paper); border-block: 1px solid var(--ink); }
+.an-band > div { display: flex; width: max-content; }
+.an-band span { display: flex; align-items: center; gap: .6em; padding: .18em .3em; white-space: nowrap; font-weight: 800; font-size: clamp(30px, 5vw, 84px); line-height: 1.2; letter-spacing: -.03em; text-transform: uppercase; }
+.an-band span::after { content: ""; width: .32em; height: .32em; background: var(--olive); animation: an-spin 2.4s var(--ease) infinite; }
+.an-band.an-back { background: var(--mint); }
+@keyframes an-spin { 0%, 30% { rotate: 0deg; } 70%, 100% { rotate: 180deg; border-radius: 0; } 50% { border-radius: 50%; } }
+
+/* traits qui se dessinent */
+.an-ruled > * { position: relative; }
+.an .an-ruled > * { border-bottom-color: transparent !important; }
+.an-ruled > *::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor; opacity: .35; scale: 0 1; transform-origin: left; transition: scale 1.1s var(--ease) calc(var(--n) * 120ms); }
+.an-ruled.an-drawn > *::after { scale: 1 1; }
+/* les lignes « 7 façons » ont déjà leur croix en ::after sur le titre, pas sur la ligne */
+.numbers.an-ruled > * { transition: background .35s, color .35s; }
+
+/* le tribunal */
+.an .timeline { position: relative; padding-left: 28px; }
+.an .timeline::before, .an .timeline::after { content: ""; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.an .timeline::after { background: var(--olive); scale: 1 var(--k, 0); transform-origin: top; }
+.an .timeline li { position: relative; }
+.an .timeline li::before { content: ""; position: absolute; z-index: 1; left: -29px; top: 26px; width: 12px; height: 12px; background: var(--paper); box-shadow: inset 0 0 0 2px var(--olive); transition: rotate .5s var(--ease), background .3s; }
+.an .timeline li.an-past::before { background: var(--olive); rotate: 135deg; }
+
+/* la route du T-shirt */
+.an-road { display: none; }
+@media (min-width: 801px) and (min-height: 620px) {
+  .an .page .track { padding-block: 0; }
+  .an .an-stick { position: sticky; top: 66px; height: calc(100svh - 66px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  .an .an-stick .title { margin-bottom: clamp(14px, 3vh, 40px); }
+  .an .steps { display: flex; width: max-content; margin: clamp(14px, 3vh, 40px) var(--pad) 0; }
+  .an .steps li { width: clamp(280px, 28vw, 440px); min-height: 34vh; }
+  .an .steps .last { width: clamp(340px, 40vw, 640px); }
+  .an-road { display: block; position: relative; height: 16px; margin: clamp(24px, 5vh, 60px) var(--pad) 0; }
+  .an-road i { position: absolute; inset: 7px 0 auto; height: 2px; background: var(--olive); scale: var(--k, 0) 1; transform-origin: left; }
+  .an-road b { position: absolute; top: 0; width: 16px; height: 16px; background: var(--ink); left: calc(var(--k, 0) * (100% - 16px)); rotate: calc(var(--k, 0) * 1080deg); }
+}
+
+.rrr { overflow: hidden; }
+.an .rrr li:hover i { border-radius: 50%; }
+
+.an-bit { position: fixed; z-index: 60; width: 12px; height: 12px; pointer-events: none; }
