@@ -38,14 +38,14 @@ export function App() {
         <Greenwashing />
         {passages && (
           <Passage cote={-1}
-            sortie={{ page: 3, rubrique: 'To be continued', contenu: <Sortie suite={4} citation="The question is therefore not simply whether H&M has made environmental efforts." /> }}
-            arrivee={{ page: 4, rubrique: 'H&M', contenu: <Arrivee titre="Who is H&M?" image="runway" chapo="A Swedish multinational founded in 1947, now one of the giants of the global textile industry. And giants have weight." /> }} />
+            sortie={{ page: 3, rubrique: 'To be continued', contenu: <Sortie suite={4} citation="Now let’s put one very famous label to the test." /> }}
+            arrivee={{ page: 4, rubrique: 'H&M', contenu: <Arrivee titre="Who is H&M?" image="runway" chapo="A Swedish company born in 1947, now one of the giants of fashion. When a giant makes a promise, millions of shoppers hear it." /> }} />
         )}
         <HM ouverte={passages} />
         {passages && (
           <Passage cote={1}
-            sortie={{ page: 4, rubrique: 'To be continued', contenu: <Sortie suite={5} citation="When data tells another story." /> }}
-            arrivee={{ page: 5, rubrique: 'Data & court', contenu: <Arrivee titre="When data tells another story." image="studio" chapo="The Higg Index is a tool developed by the Sustainable Apparel Coalition to assess the environmental impact of clothing production. It takes factors such as water consumption and greenhouse gas emissions into account." /> }} />
+            sortie={{ page: 4, rubrique: 'To be continued', contenu: <Sortie suite={5} citation="Words can be vague. Surely numbers don’t lie?" /> }}
+            arrivee={{ page: 5, rubrique: 'Data & court', contenu: <Arrivee titre="When data tells another story." image="studio" chapo="The Higg Index, built by the Sustainable Apparel Coalition, estimates the impact of clothing: water, greenhouse gases. H&M used this kind of data to inform shoppers. In 2022, it became a scandal." /> }} />
         )}
         <Donnees ouverte={passages} />
         <Fin />

@@ -35,8 +35,8 @@ function Acheter() {
     if (n === 6 && !calme && score.current) confettis(score.current.getBoundingClientRect());
   }, [n]);
   return (
-    <Chapitre nom="shop smarter" id="shop" page={6} rubrique="Shop smarter" titre="How to shop smarter." chapo="Don’t confuse a green image with a green impact. You don’t need to be perfect, only a little more critical.">
-      <Bloc label="Your checklist">
+    <Chapitre nom="shop smarter" id="shop" page={6} rubrique="Shop smarter" titre="How to shop smarter." chapo="A green image is not a green impact. You don’t need to be a perfect shopper, just a curious one.">
+      <Bloc label="08 · Your turn" titre="Next time a tag says “green”.">
         <div className="grid grid-cols-[2fr_1fr] items-start gap-[clamp(24px,4vw,70px)] mobile:grid-cols-1">
           <ul className="border-b border-encre">
             {GESTES.map(([t, d], i) => (
@@ -69,7 +69,7 @@ function Reduire() {
   return (
     <section data-name="reduce, reuse" className="page overflow-hidden bg-rose py-[5vh]">
       <ul ref={ref}>
-        {['Reduce.', 'Reuse.', 'Recycle.', 'Reweare.'].map((m, i) => (
+        {['Reduce.', 'Reuse.', 'Recycle.', 'Rewear.'].map((m, i) => (
           <li key={m} data-etat className={cx('text-center font-serif text-[min(15vw,19vh)] mobile:text-[18vw] leading-[.98] tracking-[-.035em] whitespace-nowrap', i % 2 === 1 && 'italic')} style={{ translate: `${(1 - r) ** 2 * (i % 2 ? 45 : -45)}vw 0` }}>
             {m}
           </li>
@@ -87,7 +87,7 @@ export function Fin() {
       <div data-name="about us" className="page">
         <Bloc label="About us" titre="Three girls, one magazine.">
           <Deux>
-            <Paras t={['The Girlss was created for our TIP school project, to combine our studies with what we love: fashion, design and creativity.', 'Fashion doesn’t have to be perfect. But the information behind it should be clear.']} />
+            <Paras t={['The Girlss was created for our TIP school project, to combine our studies with what we love: fashion, design and creativity.', 'The best green label? One you actually understand. Fashion doesn’t have to be perfect, but the information behind it should be clear.']} />
             <Photo img="friends" alt="Black and white photo of three friends" className="aspect-[4/3]" />
           </Deux>
         </Bloc>

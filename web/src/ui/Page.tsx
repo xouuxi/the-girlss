@@ -54,6 +54,16 @@ export function Bloc({ id, nom, label, titre, children }: { id?: string; nom?: s
   );
 }
 
+/** La fin d'un bloc : la question qui mène au suivant. */
+export function Suite({ a, children }: { a: string; children: string }) {
+  return (
+    <a href={`#${a}`} className="group mt-[clamp(40px,7vh,80px)] flex items-center justify-between gap-6 border-y border-encre px-1 py-4 font-serif text-[clamp(24px,2.6vw,44px)] leading-[1.15] italic transition-colors hover:bg-rose">
+      <span>{children}</span>
+      <span aria-hidden="true" className="transition-[translate] duration-500 ease-doux group-hover:translate-y-1.5">↓</span>
+    </a>
+  );
+}
+
 export const Paras = ({ t, className }: { t: ReactNode[]; className?: string }) => (
   <div className={cx('prose max-w-[34em]', className)}>{t.map((x, i) => <p key={i}>{x}</p>)}</div>
 );

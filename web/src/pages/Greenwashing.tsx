@@ -3,7 +3,7 @@ import { motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { calme, cx, DOUX } from '../outils';
 import { Monte, Photo } from '../ui/Anime';
-import { Bloc, Chapitre, Deux, Paras } from '../ui/Page';
+import { Bloc, Chapitre, Deux, Paras, Suite } from '../ui/Page';
 
 const SIGNES: [string, string][] = [
   ['Look beyond the product', 'Does the environmental initiative actually affect the company’s main business, or is it limited to a small collection or campaign?'],
@@ -69,24 +69,28 @@ function Fashion() {
 export function Greenwashing() {
   return (
     <>
-      <Chapitre nom="fashion looks good" id="greenwashing" page={3} rubrique="Greenwashing" titre={'Fashion looks good.\nWhat happens behind it?'} chapo="New collections, new campaigns, new trends almost every week. And now, everywhere, green labels.">
-        <Bloc label="The definition" titre="What is greenwashing?">
+      <Chapitre nom="fashion looks good" id="greenwashing" page={3} rubrique="Greenwashing" titre={'Fashion looks good.\nWhat happens behind it?'} chapo="New clothes almost every week, and green tags everywhere. We are told we can love fashion and protect the planet at once. Is it that simple?">
+        <Bloc label="01 · The trick" titre="What is greenwashing?">
           <Deux>
             <Paras t={[
-              'A marketing practice that gives an organisation a misleading image of environmental responsibility.',
-              'The term was popularised by John Stauber and Sheldon Rampton. It lets us feel we chose responsibly, while consumption stays just as high.',
+              'Put simply: it is when a company looks greener than it really is.',
+              'It does not always take a lie. A soft green photo, a leaf on a label, a word like “conscious” — and you leave the shop feeling responsible, even if the real impact has barely changed.',
+              'Why do it? Because a green image sells. We keep buying just as much, with a lighter conscience.',
+              'The term was popularised by John Stauber and Sheldon Rampton.',
             ]} />
             <Photo img="braid" alt="Girl with a long braid in a pale green top" className="aspect-[4/5]" />
           </Deux>
+          <Suite a="signs">So how do you catch it?</Suite>
         </Bloc>
       </Chapitre>
 
-      <Bloc id="signs" nom="7 ways to spot it" label="The checklist" titre="Seven ways to spot it.">
+      <Bloc id="signs" nom="7 ways to spot it" label="02 · The test" titre="Seven ways to spot it.">
+        <Paras t={['Turn the cards over. Remember these seven questions: at the end, we put every one of them to H&M.']} className="mb-10" />
         <Cartes />
       </Bloc>
 
       <Bloc id="labels" nom="real labels" label="One word to watch" titre="“Recyclable” is not a promise.">
-        <Paras t={['Under the standard ISO 14021:2016, a product can only be called recyclable if three things are true.']} />
+        <Paras t={['Take one word you see everywhere. Under the standard ISO 14021:2016, “recyclable” only counts if the product can really get a second life. That takes three steps.']} />
         <ol className="my-[clamp(32px,6vh,64px)] grid grid-cols-3 gap-[clamp(16px,2vw,32px)] mobile:grid-cols-1">
           {CONDITIONS.map(([t, d], i) => (
             <li key={t}>
@@ -98,7 +102,7 @@ export function Greenwashing() {
             </li>
           ))}
         </ol>
-        <Photo img="metro" alt="Model in the London underground" className="aspect-[2/1] mobile:aspect-[4/3]" legende="Technically recyclable is not enough." />
+        <Photo img="metro" alt="Model in the London underground" className="aspect-[2/1] mobile:aspect-[4/3]" legende="If one step is missing, the word means very little." />
       </Bloc>
 
       <Fashion />

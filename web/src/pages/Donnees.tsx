@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useInView } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { DOUX } from '../outils';
 import { Encre, Monte, Photo } from '../ui/Anime';
-import { Bloc, Chapitre, Deux, Paras } from '../ui/Page';
+import { Bloc, Chapitre, Deux, Paras, Suite } from '../ui/Page';
 
 /** −20 % ou +20 % ? Se retourne tout seul une fois, puis à la demande. */
 function Bascule() {
@@ -31,8 +31,8 @@ function Bascule() {
 }
 
 const DATES = [
-  ['July 2022', 'Chelsea Commodore, a shopper from New York, files a class action against H&M.'],
-  ['The claim', 'Misleading environmental claims, used to justify higher prices.'],
+  ['July 2022', 'Chelsea Commodore, a shopper from New York, takes H&M to court in a class action.'],
+  ['Her accusation', 'Misleading green claims, used to justify higher prices.'],
   ['December 2023', 'The case closes. No ruling on the allegations, no admission of wrongdoing.'],
 ];
 
@@ -44,26 +44,27 @@ const ETAPES: [string, [string, string][]][] = [
 ];
 
 const VERDICTS = [
-  ['Look beyond the product', 'Partially documented', 'Initiatives exist, but the Conscious Collection carried much of the message. They do not show that the whole business model changed.'],
-  ['Ask for numbers', 'Evidence found', 'Targets are published and measurable. Reference years, scope and method still matter.'],
-  ['Watch the words', 'Criticised', '“Conscious” and “sustainable” were criticised as too vague without clear information.'],
-  ['Look at the whole company', 'Partially documented', 'Progress in several areas, while the business still relies on producing and selling new clothes.'],
-  ['Check the supply chain', 'Partially documented', 'Water, materials and emissions are reported; transport is not shown separately.'],
-  ['Who is responsible?', 'Not established', 'For shoppers, it is not easy to see how decisions are made or who is held accountable.'],
+  ['Look beyond the product', 'Partially documented', 'There are real initiatives, but the Conscious Collection carried much of the green message. One collection is not the whole business.'],
+  ['Ask for numbers', 'Evidence found', 'Targets are published and can be measured. Still check the starting year, what is counted and how.'],
+  ['Watch the words', 'Criticised', '“Conscious” and “sustainable” were criticised as too vague, without clear information behind them.'],
+  ['Look at the whole company', 'Partially documented', 'Progress in several areas, yet the business still relies on making and selling a lot of new clothes.'],
+  ['Check the supply chain', 'Partially documented', 'Water, materials and emissions are reported. Transport does not appear on its own.'],
+  ['Who is responsible?', 'Not established', 'As shoppers, we could not easily see who decides, or who answers for it.'],
   ['When criticised?', 'Evidence found', 'Criticism followed the Conscious Collection and the Higg Index. The lawsuit ended without a ruling.'],
 ];
 
 export function Donnees({ ouverte }: { ouverte: boolean }) {
   return (
     <>
-      <Chapitre nom="the Higg Index" id="proof" page={5} rubrique="Data & court" titre="When data tells another story." chapo="The Higg Index measures the impact of clothing: water, greenhouse gases. In 2022, its numbers became a scandal." ouverte={ouverte}>
-        <Bloc label="The Higg Index · 2022" titre="One sign changes everything.">
-          <Paras t={['Quartz found a dress showing “−20%” water. In the data, it used 20% more than average. The website reportedly presented it as 20% less.']} className="mb-10" />
+      <Chapitre nom="the Higg Index" id="proof" page={5} rubrique="Data & court" titre="When data tells another story." chapo="The Higg Index estimates the impact of clothing: water, greenhouse gases. H&M used this kind of data to inform shoppers. In 2022, it became a scandal." ouverte={ouverte}>
+        <Bloc label="05 · The numbers" titre="One sign changes everything.">
+          <Paras t={['In July 2022, the news site Quartz examined H&M’s product pages. One dress showed “−20%” for water. In the source data, that meant the opposite: 20% more water than average. On the website, it was reportedly presented as 20% less. Click the number.']} className="mb-10" />
           <Bascule />
+          <Suite a="court">Someone took it to court.</Suite>
         </Bloc>
       </Chapitre>
 
-      <Bloc id="court" nom="going to court" label="In court" titre="Greenwashing goes to court.">
+      <Bloc id="court" nom="going to court" label="The court case" titre="Greenwashing goes to court.">
         <Deux>
           <div>
             <ol>
@@ -75,9 +76,11 @@ export function Donnees({ ouverte }: { ouverte: boolean }) {
           </div>
           <Photo img="glasses" alt="Model in black sunglasses" className="aspect-[3/4]" />
         </Deux>
+        <Suite a="tshirt">To be fair: what has H&M actually done?</Suite>
       </Bloc>
 
-      <Bloc id="tshirt" nom="by the numbers" label="H&M’s 2025 report" titre="Follow the T-shirt.">
+      <Bloc id="tshirt" nom="by the numbers" label="06 · The progress" titre="What has really changed?">
+        <Paras t={['H&M is not doing nothing. Its 2025 report shows real progress. Let’s follow our T-shirt again.']} className="mb-10" />
         {ETAPES.map(([etape, chiffres], i) => (
           <Monte key={etape} className="grid grid-cols-[1fr_3fr] gap-6 border-t border-encre py-[clamp(24px,4vh,44px)] mobile:grid-cols-1 mobile:gap-3">
             <h3 className="m-0"><span className="etiquette mb-2 block">0{i + 1}</span>{etape}</h3>
@@ -88,11 +91,13 @@ export function Donnees({ ouverte }: { ouverte: boolean }) {
             </dl>
           </Monte>
         ))}
-        <p className="prose max-w-[34em] border-t border-encre pt-6">Real progress — but on parts of the chain. It does not describe the impact of each garment, or make the whole model sustainable.</p>
+        <p className="prose max-w-[34em] border-t border-encre pt-6">The catch: this progress covers parts of the chain. It does not tell you the impact of the T-shirt in your hands, and the business still runs on selling lots of new clothes.</p>
         <p className="etiquette mt-6">Source: H&M Group, Annual and Sustainability Report 2025</p>
+        <Suite a="balance">So, what is the answer?</Suite>
       </Bloc>
 
-      <Bloc id="balance" nom="really green?" label="The verdict" titre="So, is H&M really green?">
+      <Bloc id="balance" nom="really green?" label="07 · The verdict" titre="So, is H&M really green?">
+        <Paras t={['Remember the seven questions? Here is how H&M answers them. Open each one.']} className="mb-10" />
         <div className="border-t border-encre">
           {VERDICTS.map(([t, v, texte], i) => (
             <details key={t} name="verdict" className="group border-b border-encre" open={i === 0}>
@@ -105,7 +110,8 @@ export function Donnees({ ouverte }: { ouverte: boolean }) {
             </details>
           ))}
         </div>
-        <Encre className="mt-[clamp(50px,9vh,110px)] max-w-[20em] font-serif text-[clamp(34px,4.4vw,76px)] leading-[1.1]">The question is not whether H&M has made efforts. It is whether they are enough.</Encre>
+        <Encre className="mt-[clamp(50px,9vh,110px)] max-w-[20em] font-serif text-[clamp(34px,4.4vw,76px)] leading-[1.1]">H&M has made real efforts. The question is whether they change the business — or mostly change how we see it.</Encre>
+        <Suite a="shop">And you? What can you do?</Suite>
       </Bloc>
     </>
   );

@@ -60,7 +60,7 @@ export function Une() {
             </figure>
             <div className={colonne}>
               <p className="etiquette mb-2.5 inline-block bg-encre px-2 py-0.5 leading-4 text-fond">Cover story</p>
-              <p className="text-[clamp(16px,1.3vw,22px)] leading-[1.45]">H&M is often presented as a more sustainable choice in fast fashion, with recycled materials and “eco-friendly” collections. But behind these green promises, the reality may be more complicated. How much of H&M’s sustainability image is genuine, and how much is greenwashing?</p>
+              <p className="text-[clamp(16px,1.3vw,22px)] leading-[1.45]">You pick up a T-shirt. The tag says “conscious”. It costs little, and you feel you made a good choice. But did you? We followed that green tag through H&M’s promises, its numbers and a court case to find out.</p>
               <p><a className="mt-5 inline-block font-serif text-2xl leading-[30px] italic hover:text-olive" href="#contents">Read the issue ↘</a></p>
             </div>
             <nav className={cx(colonne, 'pr-0 mobile:pb-[60px]')}>
@@ -107,7 +107,7 @@ export function Couverture() {
         <figure className="absolute top-1/2 left-1/2 -translate-1/2 overflow-hidden" style={{ width: petit + (innerWidth - petit) * ouvert, height: petit + (innerHeight - 58 - petit) * ouvert }}>
           <img src={`/img/${photo}.jpg`} alt="A girl lying on a mountain of clothes" className="size-full object-cover" />
           <figcaption className="etiquette absolute inset-x-0 bottom-0 flex justify-between gap-4 bg-fond px-(--bord) py-3" style={{ opacity: serre((ouvert - 0.9) * 10) }}>
-            <span>Fig. 02 — The wardrobe</span><span className="mobile:hidden">Scroll to open the issue</span>
+            <span>Fig. 02 — The wardrobe</span><span className="mobile:hidden">Scroll to open the investigation</span>
           </figcaption>
         </figure>
       </div>
@@ -121,9 +121,9 @@ export function Edito() {
       <div className="grid grid-cols-2 items-end gap-[clamp(24px,4vw,70px)] mobile:grid-cols-1">
         <div>
           <Paras t={[
-            'The Girlss began as a school project. We are three girls who love fashion, design and image, and we wanted to make a real magazine, not just an assignment.',
-            'For this first issue we looked behind one of the biggest names in fashion, and asked how green its green story really is.',
-            'Happy reading — and stay critical.',
+            'We are three girls who love fashion. And lately, fashion keeps telling us it loves the planet: green tags, recycled fabrics, “conscious” collections.',
+            'So we asked a simple question. When a brand says a product is better for the planet, what does that actually mean?',
+            'Read this issue like an investigation: each answer opens the next question.',
           ]} />
           <p className="etiquette mt-8">Axelle · Aminatou · Neus</p>
         </div>
@@ -135,13 +135,13 @@ export function Edito() {
 
 const SOMMAIRE = [
   ['greenwashing', 'What is greenwashing?', 'braid'],
-  ['signs', 'Seven ways to spot it', 'studio'],
-  ['hm', 'Who is H&M?', 'runway'],
-  ['conscious', '“I’m conscious.”', 'crouch'],
-  ['proof', 'Data & court', 'glasses'],
-  ['tshirt', 'Follow the T-shirt', 'jeans'],
+  ['signs', 'How do you catch it?', 'studio'],
+  ['hm', 'Why look at H&M?', 'runway'],
+  ['conscious', 'What did H&M promise?', 'crouch'],
+  ['proof', 'Do the numbers hold up?', 'glasses'],
+  ['tshirt', 'What has really changed?', 'jeans'],
   ['balance', 'Is H&M really green?', 'green'],
-  ['shop', 'Shop smarter', 'friperie'],
+  ['shop', 'What can you do?', 'friperie'],
 ];
 
 /** Une liste ; au survol d'une ligne, son image suit la souris. */

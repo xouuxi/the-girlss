@@ -12,7 +12,7 @@ const REPERES = [
   { fin: 100, suffixe: 'M+', texte: 'members' },
 ];
 
-const ETAPES = [['Raw materials', 'Cotton, polyester or recycled fibres.'], ['Water & chemicals', 'Dyeing and finishing.'], ['Production', 'Many stages, many suppliers.'], ['Transport', 'Across countries, to the store.'], ['Wearing', 'Washing and replacing count too.'], ['End of life', 'Resold, recycled — or thrown away.']];
+const ETAPES = [['Raw materials', 'It starts with cotton, polyester or recycled fibres. All of them use resources.'], ['Water & chemicals', 'Then comes colour: dyeing and finishing often need water and chemicals.'], ['Production', 'It passes through many stages and many suppliers.'], ['Transport', 'It crosses countries before it reaches the shop.'], ['Wearing', 'Now it is yours. Every wash counts too.'], ['End of life', 'Reused, resold, recycled — or simply thrown away.']];
 
 /** Le trajet du T-shirt : on défile vers le bas, les étapes avancent de côté. */
 function Trajet() {
@@ -72,7 +72,7 @@ function Jauge() {
             <Slider.Track className="h-px grow bg-encre" />
             <Slider.Thumb aria-label="Share of recycled material" className="block size-[30px] bg-encre" />
           </Slider.Root>
-          <Paras t={['“Contains recycled material” can mean 5% or 60%. Drag to see the difference.']} />
+          <Paras t={['“Contains recycled material” can mean 5% or 60%. The words are the same; the garment is not. Drag the square to see.']} />
         </div>
         <div aria-hidden="true" className="grid grid-cols-10 border-t border-l border-encre">
           {Array.from({ length: 100 }, (_, i) => <i key={i} className={cx('aspect-square border-r border-b border-encre transition-colors', i < v && 'bg-menthe')} />)}
@@ -85,8 +85,8 @@ function Jauge() {
 export function HM({ ouverte }: { ouverte: boolean }) {
   return (
     <>
-      <Chapitre nom="who is H&M?" id="hm" page={4} rubrique="H&M" titre="Who is H&M?" chapo="A Swedish multinational and one of the giants of global fashion. And giants have weight." ouverte={ouverte}>
-        <Bloc label="The company">
+      <Chapitre nom="who is H&M?" id="hm" page={4} rubrique="H&M" titre="Who is H&M?" chapo="A Swedish company born in 1947, now one of the giants of fashion. When a giant makes a promise, millions of shoppers hear it." ouverte={ouverte}>
+        <Bloc label="03 · The brand" titre="Why H&M?">
           <dl className="grid grid-cols-3 gap-[clamp(16px,2vw,32px)] mobile:grid-cols-1">
             {REPERES.map(({ texte, ...c }) => (
               <div key={texte}>
@@ -96,8 +96,8 @@ export function HM({ ouverte }: { ouverte: boolean }) {
             ))}
           </dl>
           <Deux className="mt-[clamp(40px,7vh,80px)]">
-            <Paras t={['H&M runs on fast fashion: new collections all the time, inspired by the latest trends, at low prices.']} />
-            <Paras t={['It is not the only brand criticised. We chose it because it is part of our everyday lives.']} />
+            <Paras t={['Its recipe is fast fashion: follow the trends, refill the racks, keep prices low. There is always a reason to come back.']} />
+            <Paras t={['Shein and Zara are criticised too. We chose H&M because it is part of our everyday lives — and with over 100 million members, its choices weigh heavily.']} />
           </Deux>
           <div className="mt-[clamp(40px,7vh,80px)] grid grid-cols-3 items-start gap-[clamp(8px,1.6vw,28px)]">
             <Photo img="hood" alt="Model in a hooded top" className="aspect-[3/4]" />
@@ -109,13 +109,13 @@ export function HM({ ouverte }: { ouverte: boolean }) {
 
       <Trajet />
 
-      <Bloc id="conscious" nom="don’t worry" label="The collection · 2019" titre="“Don’t worry, I’m conscious.”">
+      <Bloc id="conscious" nom="don’t worry" label="04 · The promise" titre="“Don’t worry, I’m conscious.”">
         <Deux>
           <Photo img="crouch" alt="Model crouching" className="aspect-[4/5]" />
           <div>
             <Paras t={[
-              'With its Conscious Collection, H&M offered fashion you could feel good about: organic cotton, recycled polyester, “more sustainable” materials.',
-              'The Norwegian Consumer Authority found the information too vague. Shoppers had no way to check the claims.',
+              'In April 2019, H&M presented its Conscious Collection: organic cotton, recycled polyester, “more sustainable” materials. The message: keep enjoying fashion, you are choosing better.',
+              'Norway’s Consumer Authority took a closer look. Its finding: the information was too vague. Shoppers had no way to check the claims.',
             ]} />
             <Monte><p className="mt-10 border-y border-encre py-6 font-serif text-[clamp(30px,3.4vw,60px)] leading-[1.1] italic">Better compared to what?</p></Monte>
           </div>
@@ -129,10 +129,10 @@ export function HM({ ouverte }: { ouverte: boolean }) {
         <Jauge />
       </Bloc>
 
-      <section data-name="shoes" aria-label="It’s different" className={cx('page flex min-h-[calc(100svh-58px)] flex-col items-center justify-center gap-[3vh] overflow-hidden bg-rose py-[6vh] text-center', MARGE)}>
-        <Lignes texte="It’s different." italique className="text-[clamp(56px,11vw,210px)] leading-[.95] tracking-[-.035em]" />
+      <section data-name="shoes" aria-label="And the numbers?" className={cx('page flex min-h-[calc(100svh-58px)] flex-col items-center justify-center gap-[3vh] overflow-hidden bg-rose py-[6vh] text-center', MARGE)}>
+        <Lignes texte="And the numbers?" italique className="text-[clamp(56px,11vw,210px)] leading-[.95] tracking-[-.035em]" />
         <img src="/img/shoes.webp" alt="A pair of black pointed mules" className="h-[46svh] w-auto" />
-        <p className="prose">But Conscious wasn’t the only controversy.</p>
+        <p className="prose">Words can be vague. Surely figures are clearer?</p>
       </section>
     </>
   );
