@@ -20,7 +20,7 @@ export function Sheet({
     <div
       ref={ref}
       className={cx(
-        'sheet flex h-[calc(100svh-var(--header))] flex-col overflow-hidden bg-paper px-(--gutter) pt-[22px] pb-[66px]',
+        'sheet flex h-[calc(100lvh-var(--header))] flex-col overflow-hidden bg-paper px-(--gutter) pt-[22px] pb-[66px] mobile:pb-[110px]',
         arrival && 'arrival',
       )}
     >

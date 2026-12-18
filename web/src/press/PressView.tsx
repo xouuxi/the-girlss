@@ -2,7 +2,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HEADER_HEIGHT } from '@/config/layout';
 import { cx } from '@/lib/cx';
-import { scrollToElement } from '@/lib/dom';
+import { lvh, scrollToElement } from '@/lib/dom';
 import { useGirlss } from '@/store/useGirlss';
 import { createPress, keys, path } from './engine';
 import { forPhoto, plate } from './photo';
@@ -31,7 +31,7 @@ function Machine() {
     if (!press) return setView(false);
     const elements = PAGES.map(p => p[1]()!);
     const l = document.documentElement.clientWidth,
-      h = document.documentElement.clientHeight - HEADER_HEIGHT,
+      h = lvh() - HEADER_HEIGHT,
       margin = 0.06;
     const dpr = Math.min(devicePixelRatio, 1.5, press.max / (h * elements.length), press.max / (l * 1.14));
     press.build(l, h, margin);

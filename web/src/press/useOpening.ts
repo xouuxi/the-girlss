@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { reducedMotion } from '@/lib/dom';
+import { lvh, reducedMotion } from '@/lib/dom';
 import { clamp01, smooth } from '@/lib/math';
 import { useGirlss } from '@/store/useGirlss';
 import { createPress, keys, path } from './engine';
@@ -19,7 +19,7 @@ export function useOpening(ready: boolean) {
     if (!press) return open();
 
     const l = document.documentElement.clientWidth,
-      h = document.documentElement.clientHeight;
+      h = lvh();
     const dpr = Math.min(devicePixelRatio, 2, press.max / (h * 2.2), press.max / (l * 1.14));
     const margin = 0.06,
       period = Math.round(h * 2 + 90);

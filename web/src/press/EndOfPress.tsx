@@ -73,7 +73,7 @@ export function EndOfPress() {
         </div>
       </Sheet>
       <div className="h-[170svh] bg-[#10150b]" />
-      <div ref={stop} className="h-[calc(100svh-var(--header))] bg-[#10150b]" />
+      <div ref={stop} className="h-[calc(100lvh-var(--header))] bg-[#10150b]" />
       {createPortal(
         /* the closing word appears once the copy has landed */
         <div
