@@ -10,8 +10,8 @@ export function FrontPage() {
   const column = 'min-w-0 border-l border-ink px-[22px] pt-4 mobile:border-0 mobile:px-0';
   return (
     <div data-name="cover" className="page">
-      <section className="hero min-h-svh px-(--gutter) pt-[68px] pb-[30px] mobile:pt-[66px]">
-        <div className="flex flex-col">
+      <section className="hero flex min-h-svh flex-col px-(--gutter) pt-[68px] pb-[30px] mobile:pt-[66px] mobile:pb-5">
+        <div className="flex flex-col mobile:flex-1">
           <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-5 pb-1.5 mobile:grid-cols-1 mobile:justify-items-center">
             <p className="mobile:hidden">
               <span className="eyebrow leading-4">Edition</span>
@@ -34,12 +34,12 @@ export function FrontPage() {
             <span className="block">Green on the surface:</span>
             <span className="mt-1.5 block bg-rose px-2.5 pt-0.5 pb-3 text-[.86em] italic">when the “eco” T-shirt isn’t so clean.</span>
           </h1>
-          <div className="grid grid-cols-[5fr_4fr_3fr] border-t border-ink mobile:grid-cols-1">
-            <figure className={cx(column, 'border-l-0 pl-0')}>
+          <div className="grid grid-cols-[5fr_4fr_3fr] border-t border-ink mobile:flex mobile:flex-1 mobile:flex-col">
+            <figure className={cx(column, 'border-l-0 pl-0 mobile:flex mobile:min-h-[28svh] mobile:flex-1 mobile:flex-col mobile:pt-3')}>
               <img
                 src="/img/cover.jpg"
                 alt="A girl lying on a mountain of clothes"
-                className="h-[clamp(220px,34vh,460px)] w-full object-cover mobile:h-[34vh]"
+                className="h-[clamp(220px,34vh,460px)] w-full object-cover mobile:min-h-0 mobile:flex-1"
               />
               <figcaption className="eyebrow pt-1.5 leading-4">Fig. 01 — Cover story</figcaption>
             </figure>
@@ -55,7 +55,7 @@ export function FrontPage() {
                 </a>
               </p>
             </div>
-            <nav className={cx(column, 'pr-0 mobile:pb-[60px]')}>
+            <nav className={cx(column, 'pr-0 mobile:pb-2')}>
               <p className="eyebrow mb-2.5 inline-block bg-ink px-2 py-0.5 leading-4 text-paper">Inside</p>
               {INSIDE.map(([id, t, n]) => (
                 <a

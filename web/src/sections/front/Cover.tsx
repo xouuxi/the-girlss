@@ -21,10 +21,10 @@ export function Cover() {
     return () => clearInterval(t);
   }, []);
   const open = clamp01(k * 1.3) ** 2;
-  const small = Math.min(innerWidth, innerHeight) * 0.42;
+  const small = innerWidth <= 900 ? innerWidth * 0.72 : Math.min(innerWidth, innerHeight) * 0.42;
   const photo = k > 0.6 ? REEL[0] : REEL[tick % REEL.length];
   return (
-    <div ref={ref} data-name="cover story" className="page h-[220svh]">
+    <div ref={ref} data-name="cover story" className="page h-[220svh] mobile:h-[170svh]">
       <div className="sticky top-(--header) h-[calc(100svh-var(--header))] overflow-hidden">
         <p
           aria-hidden="true"

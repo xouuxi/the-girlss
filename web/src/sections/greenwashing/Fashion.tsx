@@ -12,7 +12,7 @@ export function Fashion() {
     <section
       ref={ref}
       data-name="fashion"
-      className="page flex h-[calc(100svh-var(--header))] items-center bg-white px-[1.2vw] py-[3vh] mobile:h-auto mobile:py-[6vh]"
+      className="page flex h-[calc(100svh-var(--header))] items-center bg-white px-[1.2vw] py-[3vh] mobile:px-[2vw]"
     >
       <h2 className="m-0 size-full">
         <motion.svg
@@ -21,7 +21,7 @@ export function Fashion() {
           aria-label="Fashion"
           viewBox="15 -752 2458 768"
           preserveAspectRatio="none"
-          className="block size-full origin-bottom fill-[#0b0b0b] mobile:h-[38svh]"
+          className="block size-full origin-bottom fill-[#0b0b0b]"
           initial={{ scaleY: reducedMotion ? 1 : 0.08 }}
           animate={{ scaleY: seen || reducedMotion ? 1 : 0.08 }}
           transition={{ duration: 1.2, ease: EASE }}

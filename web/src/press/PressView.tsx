@@ -132,7 +132,7 @@ export function PressView() {
     <Dialog.Root open={view} onOpenChange={setView}>
       <Dialog.Trigger
         className={cx(
-          'eyebrow fixed bottom-3.5 left-(--gutter) z-55 border border-rose bg-ink px-4 py-2.5 text-rose motion-reduce:hidden',
+          'eyebrow fixed bottom-3.5 left-(--gutter) z-55 border border-rose bg-ink px-4 py-2.5 text-rose motion-reduce:hidden mobile:right-3 mobile:bottom-3 mobile:left-auto mobile:px-3 mobile:py-2 mobile:text-[10px]',
           printing && 'invisible',
         )}
       >

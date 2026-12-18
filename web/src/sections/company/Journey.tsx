@@ -45,7 +45,7 @@ export function Journey() {
         />
         <ol ref={list} className="flex w-max" style={{ translate: `${x}px 0` }}>
           {JOURNEY.map(([t, d], i) => (
-            <li key={t} className="flex w-[clamp(240px,26vw,430px)] flex-col gap-2 border-t border-ink pt-4 pr-6">
+            <li key={t} className="flex w-[clamp(240px,26vw,430px)] mobile:w-[72vw] flex-col gap-2 border-t border-ink pt-4 pr-6">
               <b className="font-serif text-[clamp(48px,5vw,88px)] leading-none font-normal text-olive italic">0{i + 1}</b>
               <h3 className="m-0 text-[clamp(28px,2.6vw,44px)]">{t}</h3>
               <p className="pb-5">{d}</p>

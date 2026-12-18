@@ -21,7 +21,7 @@ export function Photo({
   const ref = useRef<HTMLElement>(null);
   const seen = useInView(ref, IN_VIEW);
   return (
-    <figure ref={ref} className="min-w-0">
+    <figure ref={ref} className="min-w-0 mobile:-mx-(--gutter)">
       <div className={cx('overflow-hidden', className)}>
         <motion.img
           data-reveal
