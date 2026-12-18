@@ -13,7 +13,7 @@ export function NavBar() {
     setCurrent(v);
   });
   return (
-    <header className="bar fixed inset-x-0 top-0 z-50 h-(--header) border-b border-ink bg-paper">
+    <header className="bar fixed inset-x-0 top-0 z-50 h-(--header) border-b pt-[env(safe-area-inset-top,0px)] border-ink bg-paper">
       <nav className="flex h-full items-center justify-between px-(--gutter) [scrollbar-width:none] mobile:justify-start mobile:gap-5 mobile:overflow-x-auto">
         {LINKS.map(([id, name], i) => (
           <a key={id} href={`#${id}`} className={cx('eyebrow leading-[14px] whitespace-nowrap', current === id && 'border-b-2 border-ink')}>

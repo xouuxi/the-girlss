@@ -105,15 +105,17 @@ function Machine() {
         onPointerUp={drop}
         onPointerCancel={drop}
       />
-      <Dialog.Title className="eyebrow pointer-events-none absolute top-(--gutter) left-(--gutter) leading-[1.8]">
+      <Dialog.Title className="eyebrow pointer-events-none absolute top-[calc(var(--gutter)+env(safe-area-inset-top,0px))] left-(--gutter) leading-[1.8]">
         Press view
         <br />
         Drag or scroll to run the press.
       </Dialog.Title>
-      <Dialog.Close className={cx(buttonClass, 'absolute top-(--gutter) right-(--gutter)')}>Close</Dialog.Close>
+      <Dialog.Close className={cx(buttonClass, 'absolute top-[calc(var(--gutter)+env(safe-area-inset-top,0px))] right-(--gutter)')}>
+        Close
+      </Dialog.Close>
       <button
         type="button"
-        className="eyebrow absolute bottom-(--gutter) left-1/2 -translate-x-1/2 border border-current bg-rose px-4 py-2.5 whitespace-nowrap text-ink"
+        className="eyebrow absolute bottom-[calc(var(--gutter)+env(safe-area-inset-bottom,0px)+64px)] left-1/2 -translate-x-1/2 border border-current bg-rose px-4 py-2.5 whitespace-nowrap text-ink"
         onClick={() => {
           const but = PAGES[n][1]();
           setView(false);
@@ -132,7 +134,7 @@ export function PressView() {
     <Dialog.Root open={view} onOpenChange={setView}>
       <Dialog.Trigger
         className={cx(
-          'eyebrow fixed bottom-3.5 left-(--gutter) z-55 border border-rose bg-ink px-4 py-2.5 text-rose motion-reduce:hidden mobile:right-3 mobile:bottom-3 mobile:left-auto mobile:px-3 mobile:py-2 mobile:text-[10px]',
+          'eyebrow fixed bottom-3.5 left-(--gutter) z-55 border border-rose bg-ink px-4 py-2.5 text-rose motion-reduce:hidden mobile:right-3 mobile:bottom-[calc(env(safe-area-inset-bottom,0px)+76px)] mobile:left-auto mobile:px-3 mobile:py-2 mobile:text-[10px]',
           printing && 'invisible',
         )}
       >

@@ -22,7 +22,8 @@
     --paper: #f8efed;
     --ink: #24301a;
     --gutter: clamp(18px, 3vw, 48px);
-    --header: 58px;
+    --header: calc(58px + env(safe-area-inset-top, 0px));
+    --dock: 0px;
   }
   html {
     scroll-behavior: smooth;
