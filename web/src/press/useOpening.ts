@@ -37,7 +37,7 @@ export function useOpening(ready: boolean) {
     const panel = document.createElement('div');
     panel.className =
       'panel eyebrow fixed inset-x-0 bottom-0 z-[101] flex items-center justify-between gap-4 px-(--gutter) py-3 text-rose transition-opacity';
-    panel.innerHTML = `<span class="min-w-[15em] mobile:min-w-0">Press running</span><b class="flex gap-1 mobile:hidden">${'<i class="h-4 w-[3px] bg-current"></i>'.repeat(24)}</b><button type="button" class="eyebrow border border-current px-4 py-2.5">Skip ↓</button>`;
+    panel.innerHTML = `<span class="min-w-[15em] mobile:min-w-0">Press running</span><b class="flex gap-1 mobile:hidden">${'<i class="h-4 w-[3px] bg-current"></i>'.repeat(24)}</b><button type="button" class="eyebrow border border-current px-4 py-2.5">Skip ↓︎</button>`;
     document.body.append(panel);
     const [state, gauge, skipButton] = panel.children as unknown as [HTMLElement, HTMLElement, HTMLButtonElement];
 

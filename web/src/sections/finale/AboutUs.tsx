@@ -25,7 +25,7 @@ export function AboutUs() {
         <p className="eyebrow flex flex-wrap justify-between gap-2.5 border-t border-ink pt-4 pb-20">
           <span>© 2026 The Girlss</span>
           <span>Axelle Hertig · Aminatou Diallo · Neus Gumbau</span>
-          <a href="#top">Back to top ↑</a>
+          <a href="#top">Back to top ↑︎</a>
         </p>
       </footer>
     </div>

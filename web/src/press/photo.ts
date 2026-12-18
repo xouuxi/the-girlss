@@ -123,7 +123,7 @@ export function paintOpening(width: number, height: number, screen: number, dpr:
   x.font = '400 13px "DM Mono"';
   x.letterSpacing = '2px';
   x.textAlign = 'center';
-  x.fillText('✂  THE GIRLSS · CUT HERE  ✂', edge + width / 2, height - 56);
+  x.fillText('✂︎  THE GIRLSS · CUT HERE  ✂︎', edge + width / 2, height - 56);
   return canvas;
 }
 

@@ -51,7 +51,7 @@ export const ExitSheet = ({ quote, next }: { quote: string; next: number }) => (
       {quote}
     </blockquote>
     <footer className="eyebrow flex justify-between gap-4 border-t border-ink pt-3 leading-4">
-      <span>Continued on page {next} ☞</span>
+      <span>Continued on page {next} ☞︎</span>
       <span className="mobile:hidden">Keep scrolling: the press is running</span>
     </footer>
   </>

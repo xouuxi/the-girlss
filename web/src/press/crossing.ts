@@ -10,9 +10,9 @@ export interface Driver {
   draw(k: number, pace: number, time: number): void;
 }
 
-export function measures(press: Press) {
+export function measures(press: Press, sheet: Element) {
   const l = document.documentElement.clientWidth,
-    h = document.documentElement.clientHeight - HEADER_HEIGHT;
+    h = Math.round(sheet.getBoundingClientRect().height);
   return { l, h, dpr: Math.min(devicePixelRatio, 1.75, press.max / (h * 2.4), press.max / (l * 1.14)) };
 }
 
@@ -75,10 +75,7 @@ export function follow(section: Element, startEl: Element, arrival: Element, pre
     if (!frame) frame = requestAnimationFrame(step);
   };
   const onResize = () => {
-    if (
-      ready &&
-      (ready.l !== document.documentElement.clientWidth || Math.abs(ready.h - (document.documentElement.clientHeight - HEADER_HEIGHT)) > 90)
-    )
+    if (ready && (ready.l !== document.documentElement.clientWidth || Math.abs(ready.h - startEl.getBoundingClientRect().height) > 90))
       dispose();
     wake();
   };

@@ -51,7 +51,7 @@ export function FrontPage() {
               </p>
               <p>
                 <a className="mt-5 inline-block font-serif text-2xl leading-[30px] italic hover:text-olive" href="#contents">
-                  Read the issue ↘
+                  Read the issue ↘︎
                 </a>
               </p>
             </div>

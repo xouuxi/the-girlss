@@ -49,7 +49,7 @@ export function Contents() {
                   <span className="font-serif text-[clamp(28px,min(4.2vw,5.4vh),70px)] leading-[1.05] tracking-[-.02em] transition-[translate] duration-500 ease-glide group-hover:translate-x-6 group-hover:italic mobile:text-[29px]">
                     {title}
                   </span>
-                  <span className="eyebrow justify-self-end pr-1 mobile:hidden">Read ↗</span>
+                  <span className="eyebrow justify-self-end pr-1 mobile:hidden">Read ↗︎</span>
                   <img src={`/img/${image}.jpg`} alt="" className="hidden aspect-square w-14 object-cover mobile:block" />
                 </a>
               </Rise>

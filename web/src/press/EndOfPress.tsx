@@ -25,7 +25,7 @@ export function EndOfPress() {
       a.current!,
       stop.current!,
       press => {
-        const { l, h, dpr } = measures(press),
+        const { l, h, dpr } = measures(press, a.current!),
           margin = 0.06;
         press.resize(l, h, dpr);
         const belt = press.end(l, h, margin);
@@ -95,7 +95,7 @@ export function EndOfPress() {
               location.reload();
             }}
           >
-            Print it again ↑
+            Print it again ↑︎
           </button>
         </div>,
         document.body,

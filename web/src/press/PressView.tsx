@@ -120,7 +120,7 @@ function Machine() {
           if (but) setTimeout(() => scrollToElement(but), 0);
         }}
       >
-        Read {PAGES[n][0]} ↗
+        Read {PAGES[n][0]} ↗︎
       </button>
     </Dialog.Content>
   );

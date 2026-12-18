@@ -23,7 +23,7 @@ export function Passage({ exit, arrival, side }: { exit: Screen; arrival: Screen
   useEffect(
     () =>
       follow(section.current!, a.current!, b.current!, press => {
-        const { l, h, dpr } = measures(press),
+        const { l, h, dpr } = measures(press, a.current!),
           margin = 0.06,
           gap = Math.round(h * 0.12);
         press.resize(l, h, dpr);
