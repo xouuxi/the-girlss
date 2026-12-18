@@ -27,7 +27,7 @@ export function Block({
               as="h3"
               text={title}
               italic
-              className="mb-[clamp(28px,4vh,52px)] max-w-[14em] text-[clamp(38px,5vw,84px)] leading-[1.02] tracking-[-.025em] text-balance"
+              className="mb-[clamp(10px,1.6vh,20px)] max-w-[14em] text-[clamp(38px,5vw,84px)] leading-[1.02] tracking-[-.025em] text-balance"
             />
           )}
           {children}

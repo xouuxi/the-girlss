@@ -2,6 +2,7 @@ import { motion, useInView } from 'motion/react';
 import { Fragment, useRef } from 'react';
 import { EASE } from '@/config/motion';
 import { cx } from '@/lib/cx';
+import { KERNED, KERN_CLASS } from '@/lib/kern';
 import { IN_VIEW } from './inView';
 
 /** A title whose words rise one after another. `italic`: the last two words. */
@@ -36,6 +37,7 @@ export function Lines({
                   className={cx(
                     '-m-[.04em_.08em_.16em] inline-block overflow-hidden p-[.04em_.08em_.16em] align-top',
                     italic && k >= total - 2 && 'italic',
+                    KERNED.test(word) && KERN_CLASS,
                   )}
                 >
                   <motion.span

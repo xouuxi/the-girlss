@@ -17,15 +17,15 @@ export function SignCards() {
     const t = SIGNS.flatMap((_, i) => [setTimeout(() => turn(i, true), 700 + i * 160), setTimeout(() => turn(i, false), 2300 + i * 160)]);
     return () => t.forEach(clearTimeout);
   }, [seen]);
-  const face = 'absolute inset-0 flex flex-col justify-between p-[18px] [backface-visibility:hidden]';
+  const face = 'absolute inset-0 flex border border-ink flex-col justify-between p-[18px] [backface-visibility:hidden]';
   return (
-    <div ref={ref} className="grid grid-cols-4 border-t border-l border-ink [perspective:1400px] mobile:grid-cols-2">
+    <div ref={ref} className="grid grid-cols-4 gap-[clamp(10px,1.2vw,20px)] [perspective:1400px] mobile:grid-cols-2">
       {SIGNS.map(([t, d], i) => (
         <motion.button
           key={t}
           type="button"
           onClick={() => flip(i)}
-          className="relative aspect-[3/4] self-stretch border-r border-b border-ink text-left [transform-style:preserve-3d]"
+          className="relative aspect-[3/4] self-stretch text-left [transform-style:preserve-3d]"
           animate={{ rotateY: flipped[i] ? 180 : 0 }}
           transition={{ duration: 0.9, ease: EASE }}
         >
@@ -41,7 +41,7 @@ export function SignCards() {
           </span>
         </motion.button>
       ))}
-      <div className="flex aspect-[3/4] flex-col justify-between self-stretch border-r border-b border-ink bg-rose p-[18px]">
+      <div className="flex aspect-[3/4] flex-col justify-between self-stretch border border-ink bg-rose p-[18px]">
         <b className="font-serif text-[clamp(60px,7vw,130px)] leading-none font-normal italic">✳</b>
         <strong className="font-serif text-[clamp(17px,1.6vw,28px)] leading-[1.1] font-normal">
           The golden rule: If a claim sounds impressive but you cannot understand exactly what it means, look closer.

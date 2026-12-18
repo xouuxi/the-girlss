@@ -5,7 +5,7 @@ import { Photo } from '@/components/motion/Photo';
 export function Editorial() {
   return (
     <Block label="Editor’s note" title="Dear reader,">
-      <div className="grid grid-cols-2 items-end gap-[clamp(24px,4vw,70px)] mobile:grid-cols-1">
+      <div className="grid grid-cols-2 items-start gap-[clamp(24px,4vw,70px)] mobile:grid-cols-1">
         <div>
           <Paras
             t={[

@@ -17,7 +17,7 @@ export function AboutUs() {
               'The best green label? One you actually understand. Fashion doesn’t have to be perfect, but the information behind it should be clear.',
             ]}
           />
-          <Photo img="friends" alt="Black and white photo of three friends" className="aspect-[4/3]" />
+          <Photo img="selfie" alt="The three authors seen from below" className="aspect-[4/5]" />
         </Columns>
       </Block>
       <footer className={GUTTER}>
