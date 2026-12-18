@@ -7,6 +7,27 @@ import { forPhoto, paintOpening } from './photo';
 
 const open = () => document.documentElement.classList.remove('in-press');
 
+/* On a phone the page keeps showing around the canvas (under the status bar, under the browser bar):
+   while the press runs, the whole page goes dark, status bar included. */
+const DARK = '#10150b';
+function darken() {
+  const root = document.documentElement;
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const before = meta?.content ?? null;
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.append(meta);
+  }
+  meta.content = DARK;
+  root.classList.add('opening-on');
+  return () => {
+    root.classList.remove('opening-on');
+    if (before === null) meta.remove();
+    else meta.content = before;
+  };
+}
+
 export function useOpening(ready: boolean) {
   const setPrinting = useGirlss(e => e.setPrinting);
   useEffect(() => {
@@ -26,6 +47,7 @@ export function useOpening(ready: boolean) {
     canvas.style.width = l + 'px';
     canvas.style.height = h + 'px';
     document.body.append(canvas);
+    const lighten = darken();
     press.resize(l, h, dpr);
     press.build(l, h, margin);
     press.print(
@@ -89,6 +111,7 @@ export function useOpening(ready: boolean) {
       done = true;
       cancelAnimationFrame(frame);
       image(1);
+      lighten();
       release();
       panel.style.cssText = 'opacity:0;pointer-events:none';
       canvas.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
@@ -118,6 +141,7 @@ export function useOpening(ready: boolean) {
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timer);
+      lighten();
       release();
       cleanup();
       setPrinting(false);

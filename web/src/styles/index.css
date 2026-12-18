@@ -63,6 +63,13 @@
     outline: 2px solid #838f58;
     outline-offset: 3px;
   }
+  html.opening-on,
+  html.opening-on body {
+    background: #10150b;
+  }
+  html.opening-on #root {
+    visibility: hidden;
+  }
   html.in-press body::after {
     content: '';
     position: fixed;
