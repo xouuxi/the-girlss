@@ -13,5 +13,5 @@ export function lvh() {
     probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
     document.body.append(probe);
   }
-  return probe.offsetHeight || Math.max(innerHeight, document.documentElement.clientHeight);
+  return Math.max(probe.offsetHeight, innerHeight, visualViewport?.height ?? 0, document.documentElement.clientHeight);
 }

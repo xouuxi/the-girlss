@@ -13,7 +13,7 @@ export interface Driver {
 export function measures(press: Press, sheet: Element) {
   const l = document.documentElement.clientWidth,
     h = Math.round(sheet.getBoundingClientRect().height);
-  return { l, h, dpr: Math.min(devicePixelRatio, 1.75, press.max / (h * 2.4), press.max / (l * 1.14)) };
+  return { l, h, dpr: Math.min(devicePixelRatio, l <= 900 ? 1.25 : 1.75, press.max / (h * 2.4), press.max / (l * 1.14)) };
 }
 
 /**
@@ -34,7 +34,7 @@ export function follow(section: Element, startEl: Element, arrival: Element, pre
   };
   const prepareCanvas = () => {
     canvas = document.createElement('canvas');
-    canvas.className = 'crossing pointer-events-none fixed top-(--header) left-0 z-40 block';
+    canvas.className = 'crossing pointer-events-none fixed top-(--header) left-0 z-40 block transform-gpu';
     canvas.hidden = true;
     document.body.append(canvas);
     const press = createPress(canvas);
@@ -64,7 +64,7 @@ export function follow(section: Element, startEl: Element, arrival: Element, pre
     const k = clamp01(-a / Math.max(1, b - a));
     if (eased === null || Math.abs(k - eased) > 0.6) eased = k;
     const before: number = eased;
-    eased += (k - eased) * Math.min(1, dt * 9);
+    eased += (k - eased) * Math.min(1, dt * (innerWidth <= 900 ? 26 : 9));
     if (Math.abs(k - eased) < 0.0006) eased = k;
     const visible = eased > 0.001 && (keepEnd || eased < 0.999);
     if (visible) ready.draw(eased, Math.abs(eased - before) / dt, t / 1000);

@@ -14,13 +14,13 @@ export function useOpening(ready: boolean) {
     const frozen = new URLSearchParams(location.search).get('at');
     if (frozen === null && (reducedMotion || scrollY > 40 || location.hash)) return open();
     const canvas = document.createElement('canvas');
-    canvas.className = 'opening fixed top-0 left-0 z-[100] block touch-none bg-[#10150b]';
+    canvas.className = 'opening fixed top-0 left-0 z-[100] block transform-gpu touch-none bg-[#10150b]';
     const press = createPress(canvas);
     if (!press) return open();
 
     const l = document.documentElement.clientWidth,
       h = lvh();
-    const dpr = Math.min(devicePixelRatio, 2, press.max / (h * 2.2), press.max / (l * 1.14));
+    const dpr = Math.min(devicePixelRatio, innerWidth <= 900 ? 1.5 : 2, press.max / (h * 2.2), press.max / (l * 1.14));
     const margin = 0.06,
       period = Math.round(h * 2 + 90);
     canvas.style.width = l + 'px';
