@@ -20,7 +20,14 @@ export function measures(press: Press, sheet: Element) {
  * Lays down a fixed canvas and moves it forward between "startEl" and "arrival".
  * The machine is only built when we get close. Returns the cleanup function.
  */
-export function follow(section: Element, startEl: Element, arrival: Element, prepare: (press: Press) => Driver, keepEnd = false) {
+export function follow(
+  section: Element,
+  startEl: Element,
+  arrival: Element,
+  prepare: (press: Press) => Driver,
+  keepEnd = false,
+  pinned = false,
+) {
   let canvas: HTMLCanvasElement | null = null;
   let ready: Driver | null = null;
   let eased: number | null = null;
@@ -34,14 +41,19 @@ export function follow(section: Element, startEl: Element, arrival: Element, pre
   };
   const prepareCanvas = () => {
     canvas = document.createElement('canvas');
-    canvas.className = 'crossing pointer-events-none fixed top-(--header) left-0 z-40 block transform-gpu';
+    /* "pinned": the canvas lives inside the section and sticks to it, so the browser itself keeps it glued to the page while scrolling (no lag on phones) */
+    canvas.className = pinned
+      ? 'crossing pointer-events-none sticky top-(--header) z-40 block transform-gpu'
+      : 'crossing pointer-events-none fixed top-(--header) left-0 z-40 block transform-gpu';
     canvas.hidden = true;
-    document.body.append(canvas);
+    if (pinned) section.prepend(canvas);
+    else document.body.append(canvas);
     const press = createPress(canvas);
     if (!press) return;
     ready = prepare(press);
     canvas.style.width = ready.l + 'px';
     canvas.style.height = ready.h + 'px';
+    if (pinned) canvas.style.marginBottom = -ready.h + 'px';
   };
 
   const step = (t: number) => {
